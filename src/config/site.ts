@@ -10,8 +10,8 @@ export const site = {
   phoneHref: "tel:0859774474",
   // TODO(ก่อนเปิดจริง): ยืนยันชื่อนิติบุคคล
   companyName: "บริษัท ทีเคบี คอน จำกัด (TKB CON Co.,Ltd.)",
-  // TODO(ก่อนเปิดจริง): ใส่ที่อยู่จริง
-  companyAddress: "(รอยืนยันที่อยู่)",
+  companyAddress: "201/16 หมู่ 6 ตำบลทุ่งสุขลา อำเภอศรีราชา จังหวัดชลบุรี",
+  email: "support@tkbcon.com",
   // TODO(ก่อนเปิดจริง): ตั้ง NEXT_PUBLIC_SITE_URL เป็นโดเมนจริง
   siteUrl: resolveSiteUrl({
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,

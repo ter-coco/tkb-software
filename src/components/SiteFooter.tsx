@@ -26,6 +26,13 @@ export function SiteFooter() {
         <div className="text-sm text-slate-600 md:text-right">
           <p className="font-semibold text-slate-900">{site.name}</p>
           <p className="mt-1">{site.companyName}</p>
+          <p className="mt-1">{site.companyAddress}</p>
+          <p className="mt-1">
+            อีเมล:{" "}
+            <a href={`mailto:${site.email}`} className="hover:text-blue-700">
+              {site.email}
+            </a>
+          </p>
           <p className="mt-4">
             <Link href="/privacy" className="underline underline-offset-4 hover:text-blue-700">
               นโยบายความเป็นส่วนตัว

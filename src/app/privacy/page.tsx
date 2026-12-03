@@ -141,6 +141,10 @@ export default function PrivacyPage() {
         ติดต่อ: LINE {site.lineId} · โทร{" "}
         <a href={site.phoneHref} className="text-blue-700 hover:text-blue-800">
           {site.phone}
+        </a>{" "}
+        · อีเมล{" "}
+        <a href={`mailto:${site.email}`} className="text-blue-700 hover:text-blue-800">
+          {site.email}
         </a>
       </p>
 
@@ -232,9 +236,13 @@ export default function PrivacyPage() {
         ))}
       </ul>
       <p className={p}>
-        ใช้สิทธิ์หรือถอนความยินยอมได้ทุกเมื่อ โดยติดต่อทาง LINE {site.lineId} หรือโทร{" "}
+        ใช้สิทธิ์หรือถอนความยินยอมได้ทุกเมื่อ โดยติดต่อทาง LINE {site.lineId} โทร{" "}
         <a href={site.phoneHref} className="text-blue-700 hover:text-blue-800">
           {site.phone}
+        </a>{" "}
+        หรืออีเมล{" "}
+        <a href={`mailto:${site.email}`} className="text-blue-700 hover:text-blue-800">
+          {site.email}
         </a>{" "}
         เราอาจขอยืนยันตัวตนก่อนดำเนินการ และจะตอบกลับภายใน 30 วันนับจากวันที่ได้รับคำขอ
       </p>
