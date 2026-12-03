@@ -125,7 +125,7 @@ export default function PrivacyPage() {
 
       <h2 className={h2}>1. ขอบเขตของนโยบาย</h2>
       <p className={p}>
-        นโยบายนี้ใช้กับเว็บไซต์ {site.name} LINE Official Account {site.lineId} อีเมล ระบบลิขสิทธิ์
+        นโยบายนี้ใช้กับเว็บไซต์ {site.name} LINE Official Account {site.lineIds} อีเมล ระบบลิขสิทธิ์
         และการติดต่อระหว่างท่านกับเราเกี่ยวกับโปรแกรมและบริการทั้งหมดของบริษัท เช่น โปรแกรม POS ระบบ FaceScan ระบบโรงแรม TKB
         Engineering และโปรแกรมอื่นที่จะเปิดให้บริการในอนาคต
       </p>
@@ -146,7 +146,7 @@ export default function PrivacyPage() {
         <br />
         ที่อยู่: {site.companyAddress}
         <br />
-        ติดต่อ: LINE {site.lineId} · โทร{" "}
+        ติดต่อ: LINE {site.lineIds} · โทร{" "}
         <a href={site.phoneHref} className="text-blue-700 hover:text-blue-800">
           {site.phone}
         </a>{" "}
@@ -255,7 +255,7 @@ export default function PrivacyPage() {
         ))}
       </ul>
       <p className={p}>
-        ใช้สิทธิ์หรือถอนความยินยอมได้ทุกเมื่อ โดยติดต่อทาง LINE {site.lineId} โทร{" "}
+        ใช้สิทธิ์หรือถอนความยินยอมได้ทุกเมื่อ โดยติดต่อทาง LINE {site.lineIds} โทร{" "}
         <a href={site.phoneHref} className="text-blue-700 hover:text-blue-800">
           {site.phone}
         </a>{" "}

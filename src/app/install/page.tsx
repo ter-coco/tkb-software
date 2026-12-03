@@ -19,7 +19,7 @@ export default function InstallPage() {
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
           <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl">วิธีติดตั้ง</h1>
           <p className="mt-4 text-lg text-slate-600">
-            ติดตั้งลงเครื่อง Windows ของร้านได้เอง ถ้าติดขัดตรงไหน แอด LINE {site.lineId} หรือโทร {site.phone}
+            ติดตั้งลงเครื่อง Windows ของร้านได้เอง ถ้าติดขัดตรงไหน แอด LINE {site.lineIds} หรือโทร {site.phone}
           </p>
         </div>
       </section>

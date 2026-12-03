@@ -1,10 +1,16 @@
 import { resolveSiteUrl } from "./site-url";
 
 const lineId = "@793lptfr";
+/** LINE OA บัญชีเดียวกัน: @tkbcon = Premium ID (จำง่าย) · @793lptfr = Basic ID (ไม่หมดอายุ ใช้ทำลิงก์) */
+const linePremiumId = "@tkbcon";
+const lineIds = `${linePremiumId} หรือ ${lineId}`;
 
 export const site = {
   name: "TKB Software",
   lineId,
+  linePremiumId,
+  /** ข้อความแสดง LINE ID ทั้งสองแบบ ใช้ในประโยค */
+  lineIds,
   lineUrl: "https://line.me/R/ti/p/%40793lptfr",
   phone: "085-977-4474",
   phoneHref: "tel:0859774474",
@@ -27,5 +33,5 @@ export const site = {
   /** วันที่ปรับปรุงหน้านโยบายความเป็นส่วนตัวล่าสุด (แก้ทุกครั้งที่แก้เนื้อหา /privacy) */
   policyUpdated: "3 ธันวาคม 2569",
   // TODO(ก่อนเปิดจริง): ตรวจข้อความแจ้งข้อผิดพลาด
-  saveErrorMessage: `ระบบบันทึกขัดข้อง กรุณาลองใหม่อีกครั้ง หรือแอด LINE ${lineId} เพื่อรับลิงก์`,
+  saveErrorMessage: `ระบบบันทึกขัดข้อง กรุณาลองใหม่อีกครั้ง หรือแอด LINE ${lineIds} เพื่อรับลิงก์`,
 } as const;

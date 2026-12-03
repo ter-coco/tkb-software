@@ -164,7 +164,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <p className="flex items-start gap-2 text-lg font-semibold text-slate-900">
             <Phone aria-hidden="true" className="mt-1 size-5 shrink-0 text-blue-600" />
             <span>
-              ครบ {product.trialDays} วันแล้วอยากใช้ต่อ? แอด LINE {site.lineId} หรือโทร{" "}
+              ครบ {product.trialDays} วันแล้วอยากใช้ต่อ? แอด LINE {site.lineIds} หรือโทร{" "}
               <a href={site.phoneHref} className="text-blue-700 hover:text-blue-800">
                 {site.phone}
               </a>

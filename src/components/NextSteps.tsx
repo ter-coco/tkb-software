@@ -21,7 +21,7 @@ export function NextSteps({ trialDays, setupImage }: Props) {
       ติดตั้งเสร็จ เปิด &quot;เปิดโปรแกรม&quot; จากเมนู Start → ตั้งค่าร้านครั้งแรก → กดเริ่มทดลองใช้ {trialDays} วัน
     </>,
     <>
-      ครบกำหนดแล้วอยากใช้ต่อ แอด LINE {site.lineId} / โทร {site.phone}
+      ครบกำหนดแล้วอยากใช้ต่อ แอด LINE {site.lineIds} / โทร {site.phone}
     </>,
   ];
   return (

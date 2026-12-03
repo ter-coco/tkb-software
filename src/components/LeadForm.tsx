@@ -145,7 +145,7 @@ export function LeadForm({ slug, productName, trialDays, ready, cloud = false, s
             ))}
           </ol>
         ) : null}
-        <p className="text-sm text-slate-600">ติดขัดตรงไหน แอด LINE {site.lineId} หรือโทร {site.phone}</p>
+        <p className="text-sm text-slate-600">ติดขัดตรงไหน แอด LINE {site.lineIds} หรือโทร {site.phone}</p>
       </div>
     );
   }

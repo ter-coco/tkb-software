@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 type Props = { label?: string };
 
 /** ปุ่มแอด LINE ของร้าน (เขียว LINE แบบเข้ม --color-line ให้ตัวอักษรขาวผ่าน WCAG AA) */
-export function LineButton({ label = `แอด LINE ${site.lineId}` }: Props) {
+export function LineButton({ label = `แอด LINE ${site.linePremiumId}` }: Props) {
   return (
     <a
       href={site.lineUrl}
