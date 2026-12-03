@@ -38,6 +38,13 @@ test("นโยบายความเป็นส่วนตัว: ครบ
   await expect(main).not.toContainText("AI ของ OpenAI");
 });
 
+test("นโยบายความเป็นส่วนตัว: บันทึกการยอมรับข้อกำหนดและการตรวจรายการ (TKB Engineering)", async ({ page }) => {
+  await page.goto("/privacy");
+  const main = page.locator("main");
+  for (const t of ["บันทึกการยอมรับข้อกำหนด (TKB Engineering)", "User-Agent) รหัสผู้ใช้ เวอร์ชันข้อกำหนด", "ไม่เก็บรหัสเข้าใช้ตัวจริง", "บันทึกการตรวจรายการจากการอ่านแบบ", "ไม่เก็บภาพแบบหรือเนื้อหาแบบ", "ใช้เป็นหลักฐานเมื่อมีข้อพิพาท (มาตรา 24(5))", "ตลอดระยะเวลาที่ใช้งาน และอีก 2 ปีหลังสิ้นสุด"])
+    await expect(main).toContainText(t);
+});
+
 test("ข้อกำหนดการใช้งาน TKB Engineering", async ({ page }) => {
   await page.goto("/terms");
   const main = page.locator("main");
