@@ -52,6 +52,13 @@ test("นโยบายความเป็นส่วนตัว: อุป
     await expect(main).toContainText(t);
 });
 
+test("นโยบายความเป็นส่วนตัว: สมัคร TKB Engineering ทาง LINE", async ({ page }) => {
+  await page.goto("/privacy");
+  const main = page.locator("main");
+  for (const t of ["ข้อมูลการสมัครใช้ TKB Engineering ทาง LINE", "รหัสผู้ใช้ LINE", "อาชีพ", "(มาตรา 19)", "เลิกรับข่าวสาร", "ไม่ยินยอมก็ใช้แพ็กเกจฟรีได้", "ตลอดระยะเวลาที่ใช้งาน และอีก 2 ปีหลังสิ้นสุด", "จนกว่าจะถอนความยินยอม"])
+    await expect(main).toContainText(t);
+});
+
 test("ข้อกำหนดการใช้งาน TKB Engineering", async ({ page }) => {
   await page.goto("/terms");
   const main = page.locator("main");
