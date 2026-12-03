@@ -16,10 +16,25 @@ test("วิธีติดตั้ง", async ({ page }) => {
   await expect(ai.getByRole("link", { name: "Google AI Studio" })).toHaveAttribute("href", "https://aistudio.google.com/app/apikey");
 });
 
+test("นโยบายความเป็นส่วนตัว: แชต LINE และการประมวลผลด้วย AI", async ({ page }) => {
+  await page.goto("/privacy");
+  const main = page.locator("main");
+  for (const t of ["LINE", "AI", "OpenAI", "ต่างประเทศ", "สลิป", "อีเมล", "กฎหมายบัญชี", "ประมาณ 20 ข้อความ", "ตอบอัตโนมัติ", "ไม่เกิน 2 ปี", "ไม่จัดเก็บบทสนทนา", "เบอร์โทรศัพท์และข้อมูลลิขสิทธิ์", "แจ้งเตือนก่อนลิขสิทธิ์หมดอายุให้ท่านทางอีเมลหรือ LINE", "ข้อมูลราคาที่เราเตรียมไว้", "ตอบรับว่าได้รับสลิปโดยอัตโนมัติ", "ตรวจสอบและยืนยันการชำระเงิน"]) await expect(main).toContainText(t);
+});
+
 test("นโยบายความเป็นส่วนตัว", async ({ page }) => {
   await page.goto("/privacy");
-  for (const t of ["ชื่อ", "เบอร์โทร", "085-977-4474", "@793lptfr", "2 ปี", "2026-11-25", "Supabase", "Vercel", "LINE (แจ้งเตือน", "โดยสมัครใจ", "ถอนความยินยอม", "สคส."])
+  for (const t of ["ชื่อ", "เบอร์โทร", "085-977-4474", "@793lptfr", "2 ปี", "2026-11-25", "Supabase", "Vercel", "LINE: แจ้งเตือน", "โดยสมัครใจ", "ถอนความยินยอม", "สคส."])
     await expect(page.locator("main")).toContainText(t);
+});
+
+test("นโยบายความเป็นส่วนตัว: ครบหัวข้อตาม PDPA", async ({ page }) => {
+  await page.goto("/privacy");
+  const main = page.locator("main");
+  for (const h of ["ขอบเขตของนโยบาย", "ผู้ควบคุมข้อมูลส่วนบุคคล", "วัตถุประสงค์และฐานทางกฎหมาย", "การส่งข้อมูลไปต่างประเทศ", "ระยะเวลาเก็บข้อมูล", "การรักษาความปลอดภัยของข้อมูล", "คุกกี้", "สิทธิ์ของท่าน", "การร้องเรียน"])
+    await expect(main.getByRole("heading", { level: 2, name: new RegExp(h) })).toBeVisible();
+  for (const t of ["มาตรา 24(3)", "ข้อมูลการใช้งานลิขสิทธิ์โปรแกรม", "GitHub", "ภายใน 30 วัน", "ขอรับสำเนา", "ปรับปรุงล่าสุด: 3 ธันวาคม 2569"])
+    await expect(main).toContainText(t);
 });
 
 for (const path of ["/install", "/privacy"]) {
