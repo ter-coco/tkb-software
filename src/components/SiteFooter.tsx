@@ -37,6 +37,10 @@ export function SiteFooter() {
             <Link href="/privacy" className="underline underline-offset-4 hover:text-blue-700">
               นโยบายความเป็นส่วนตัว
             </Link>
+            {" · "}
+            <Link href="/terms" className="underline underline-offset-4 hover:text-blue-700">
+              ข้อกำหนดการใช้งาน TKB Engineering
+            </Link>
           </p>
         </div>
       </div>

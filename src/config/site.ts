@@ -32,6 +32,10 @@ export const site = {
   consentVersion: "2026-11-25",
   /** วันที่ปรับปรุงหน้านโยบายความเป็นส่วนตัวล่าสุด (แก้ทุกครั้งที่แก้เนื้อหา /privacy) */
   policyUpdated: "3 ธันวาคม 2569",
+  /** ฉบับข้อกำหนด TKB Engineering (/terms) — ต้องตรงกับ TERMS_VERSION ใน tkb-engineering/shared/terms.js
+   *  เปลี่ยนเมื่อแก้เนื้อหา /terms: ผู้ใช้ที่เข้าสู่ระบบอยู่จะถูกขอให้ยอมรับใหม่ */
+  termsVersion: "2026-12-03",
+  termsUpdated: "3 ธันวาคม 2569",
   // TODO(ก่อนเปิดจริง): ตรวจข้อความแจ้งข้อผิดพลาด
   saveErrorMessage: `ระบบบันทึกขัดข้อง กรุณาลองใหม่อีกครั้ง หรือแอด LINE ${lineIds} เพื่อรับลิงก์`,
 } as const;

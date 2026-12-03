@@ -38,7 +38,24 @@ test("นโยบายความเป็นส่วนตัว: ครบ
   await expect(main).not.toContainText("AI ของ OpenAI");
 });
 
-for (const path of ["/install", "/privacy"]) {
+test("ข้อกำหนดการใช้งาน TKB Engineering", async ({ page }) => {
+  await page.goto("/terms");
+  const main = page.locator("main");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ข้อกำหนดและเงื่อนไขการใช้งาน TKB Engineering");
+  for (let i = 1; i <= 9; i++) await expect(main.getByRole("heading", { level: 2, name: new RegExp(`^${i}\\. `) })).toBeVisible();
+  // ฉบับต้องตรงกับ TERMS_VERSION ใน tkb-engineering/shared/terms.js
+  for (const t of ["ฉบับ 2026-12-03", "ไม่ใช่การให้บริการวิชาชีพวิศวกรรมควบคุม", "12 เดือนก่อนเกิดเหตุ", "TKBAI-", "Data Processor", "ไม่น้อยกว่า 15 วัน", "กฎหมายไทย", "support@tkbcon.com", "@tkbcon"])
+    await expect(main).toContainText(t);
+  await expect(main).not.toContainText("(ร่าง)");
+  await expect(main.getByRole("link", { name: "นโยบายความเป็นส่วนตัวของบริษัท" })).toHaveAttribute("href", "/privacy");
+});
+
+test("ส่วนท้ายมีลิงก์ข้อกำหนด", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("footer").getByRole("link", { name: "ข้อกำหนดการใช้งาน TKB Engineering" })).toHaveAttribute("href", "/terms");
+});
+
+for (const path of ["/install", "/privacy", "/terms"]) {
   test(`${path} ไม่มีแนวนอนล้นจอ`, async ({ page }) => {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
