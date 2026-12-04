@@ -33,7 +33,7 @@ test("นโยบายความเป็นส่วนตัว: ครบ
   const main = page.locator("main");
   for (const h of ["ขอบเขตของนโยบาย", "ผู้ควบคุมข้อมูลส่วนบุคคล", "วัตถุประสงค์และฐานทางกฎหมาย", "การส่งข้อมูลไปต่างประเทศ", "ระยะเวลาเก็บข้อมูล", "การรักษาความปลอดภัยของข้อมูล", "คุกกี้", "สิทธิ์ของท่าน", "การร้องเรียน"])
     await expect(main.getByRole("heading", { level: 2, name: new RegExp(h) })).toBeVisible();
-  for (const t of ["มาตรา 24(3)", "ข้อมูลการใช้งานลิขสิทธิ์โปรแกรม", "GitHub", "ภายใน 30 วัน", "ขอรับสำเนา", "ปรับปรุงล่าสุด: 3 ธันวาคม 2569", "201/16 หมู่ 6 ตำบลทุ่งสุขลา อำเภอศรีราชา จังหวัดชลบุรี", "support@tkbcon.com", "72 ชั่วโมง", "มาตรา 26", "Standard Contractual Clauses", "ศาสนาและหมู่เลือด", "TKB Engineering", "โดยไม่ได้ใช้คุกกี้", "อ่านรายการชิ้นส่วนโครงสร้างตามคำสั่งของผู้ใช้เท่านั้น", "บริษัทไม่จัดเก็บภาพแบบไว้ในระบบดังกล่าว ภาพถูกส่งต่อเพื่อประมวลผลแล้วไม่เก็บไว้", "เราใช้ผู้ให้บริการ AI ภายนอกช่วยตอบข้อความใน LINE"])
+  for (const t of ["มาตรา 24(3)", "ข้อมูลการใช้งานลิขสิทธิ์โปรแกรม", "GitHub", "ภายใน 30 วัน", "ขอรับสำเนา", "ปรับปรุงล่าสุด: 4 ธันวาคม 2569", "201/16 หมู่ 6 ตำบลทุ่งสุขลา อำเภอศรีราชา จังหวัดชลบุรี", "support@tkbcon.com", "72 ชั่วโมง", "มาตรา 26", "Standard Contractual Clauses", "ศาสนาและหมู่เลือด", "TKB Engineering", "โดยไม่ได้ใช้คุกกี้", "อ่านรายการชิ้นส่วนโครงสร้างตามคำสั่งของผู้ใช้เท่านั้น", "บริษัทไม่จัดเก็บภาพแบบไว้ในระบบดังกล่าว ภาพถูกส่งต่อเพื่อประมวลผลแล้วไม่เก็บไว้", "เราใช้ผู้ให้บริการ AI ภายนอกช่วยตอบข้อความใน LINE"])
     await expect(main).toContainText(t);
   await expect(main).not.toContainText("AI ของ OpenAI");
 });
@@ -45,13 +45,20 @@ test("นโยบายความเป็นส่วนตัว: บัน
     await expect(main).toContainText(t);
 });
 
+test("นโยบายความเป็นส่วนตัว: อุปกรณ์ที่ใช้เข้าสู่ระบบ (TKB Engineering)", async ({ page }) => {
+  await page.goto("/privacy");
+  const main = page.locator("main");
+  for (const t of ["รหัสอุปกรณ์แบบสุ่ม", "จำกัดจำนวนอุปกรณ์ต่อรหัสเข้าใช้", "ตามข้อกำหนดการใช้งานข้อ 5.3", "ลบเมื่อบริษัทล้างอุปกรณ์"])
+    await expect(main).toContainText(t);
+});
+
 test("ข้อกำหนดการใช้งาน TKB Engineering", async ({ page }) => {
   await page.goto("/terms");
   const main = page.locator("main");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ข้อกำหนดและเงื่อนไขการใช้งาน TKB Engineering");
   for (let i = 1; i <= 9; i++) await expect(main.getByRole("heading", { level: 2, name: new RegExp(`^${i}\\. `) })).toBeVisible();
   // ฉบับต้องตรงกับ TERMS_VERSION ใน tkb-engineering/shared/terms.js
-  for (const t of ["ฉบับ 2026-12-03", "ไม่ใช่การให้บริการวิชาชีพวิศวกรรมควบคุม", "12 เดือนก่อนเกิดเหตุ", "TKBAI-", "Data Processor", "ไม่น้อยกว่า 15 วัน", "กฎหมายไทย", "support@tkbcon.com", "@tkbcon"])
+  for (const t of ["ฉบับ 2026-12-19", "มีผลวันที่ 19 ธันวาคม 2569", "ไม่เกิน 3 เครื่อง", "คอมพิวเตอร์ไม่เกิน 2 เครื่อง", "หลีกเลี่ยงการจำกัดจำนวนอุปกรณ์", "ไม่ใช่การให้บริการวิชาชีพวิศวกรรมควบคุม", "12 เดือนก่อนเกิดเหตุ", "TKBAI-", "Data Processor", "ไม่น้อยกว่า 15 วัน", "กฎหมายไทย", "support@tkbcon.com", "@tkbcon"])
     await expect(main).toContainText(t);
   await expect(main).not.toContainText("(ร่าง)");
   await expect(main.getByRole("link", { name: "นโยบายความเป็นส่วนตัวของบริษัท" })).toHaveAttribute("href", "/privacy");
