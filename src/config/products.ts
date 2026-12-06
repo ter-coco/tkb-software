@@ -26,6 +26,8 @@ export type Product = {
   badgeNote?: string;
   /** สีประจำโปรแกรม (#rrggbb) ใช้กับไอคอนและพื้นสไลด์ */
   accent: string;
+  /** สีเส้นไอคอนบนกรอบสี accent (ไม่ใส่ = ขาว) */
+  iconInk?: string;
   /** สมัครทาง LINE อย่างเดียว (บอทออกรหัส) — ไม่มีฟอร์มสำรองบนเว็บ */
   lineOnly?: boolean;
   /** ลิงก์เข้าระบบของโปรแกรม (แสดงปุ่ม "เปิด …") */
@@ -177,7 +179,8 @@ export const products: Product[] = [
     appUrl: "https://engineering.tkbcon.com",
     badge: "ทดลองใช้ฟรีทุกฟีเจอร์ 7 วัน",
     badgeNote: "AI อ่านแบบ 5 ภาพ",
-    accent: "#ea580c",
+    accent: "#1a3830", // สีกรอบโลโก้จริงของแอป tkb-engineering (shared/tkb.css)
+    iconInk: "#90c5a8",
     heroImage: { src: "/screenshots/engineering/hero.png", alt: "หน้าจอ TKB Engineering: เมนูเครื่องมือวิศวกรรมโยธา", width: 1366, height: 800 },
     features: [
       { title: "ฐานราก F1–F4 และฐานแผ่", detail: "ออกแบบฐานรากบนเสาเข็มและฐานแผ่ ตรวจแรงดันดิน การพลิกคว่ำ เฉือน และเจาะทะลุ ผลตรงกับตาราง Excel ที่ใช้อยู่" },

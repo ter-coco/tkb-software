@@ -11,6 +11,7 @@ export default function Home() {
     shortName: p.shortName,
     tagline: p.tagline,
     accent: p.accent,
+    iconInk: p.iconInk,
     image: p.heroImage,
   }));
 

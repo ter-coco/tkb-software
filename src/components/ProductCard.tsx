@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
       >
         <span
           className="grid size-11 place-items-center rounded-xl text-white"
-          style={{ backgroundColor: product.accent }}
+          style={{ backgroundColor: product.accent, color: product.iconInk }}
         >
           <ProgramIcon slug={product.slug} className="size-6" />
         </span>

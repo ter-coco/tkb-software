@@ -12,6 +12,7 @@ export type HeroSlide = {
   shortName: string;
   tagline: string;
   accent: string;
+  iconInk?: string;
   image?: { src: string; alt: string; width: number; height: number };
 };
 
@@ -102,7 +103,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               <figcaption className="flex items-center gap-3 border-t border-slate-200 px-4 py-3">
                 <span
                   className="grid size-9 shrink-0 place-items-center rounded-lg text-white"
-                  style={{ backgroundColor: s.accent }}
+                  style={{ backgroundColor: s.accent, color: s.iconInk }}
                 >
                   <ProgramIcon slug={s.slug} className="size-5" />
                 </span>

@@ -56,3 +56,9 @@ test("โปรแกรมพร้อมใช้มีจุดเด่น�
     expect(p.startSteps.length).toBeGreaterThan(0);
   }
 });
+
+test("TKB Engineering ใช้สีโลโก้จริง (กรอบเขียวเข้ม เส้นเขียวมิ้นต์)", () => {
+  const eng = getProduct("engineering")!;
+  expect(eng.accent).toBe("#1a3830");
+  expect(eng.iconInk).toBe("#90c5a8");
+});

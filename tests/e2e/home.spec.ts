@@ -90,3 +90,9 @@ test("กดเปลี่ยนสไลด์เองแล้ว สไล�
   await page.waitForTimeout(6000);
   await expect(visibleSlide(page)).toContainText("TKB Hotel");
 });
+
+test("การ์ด TKB Engineering ใช้โลโก้จริงของแอป", async ({ page }) => {
+  await page.goto("/");
+  const logo = page.getByTestId("product-card").nth(3).locator('svg path[d="M3 20h18M6 20v-6h12v6M9 14V4h6v10"]');
+  await expect(logo).toHaveCount(1);
+});
