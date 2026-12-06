@@ -142,7 +142,9 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
             <div className="mt-6 max-w-xl rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
               <p className="font-semibold text-slate-900">เร็วที่สุด: สมัครในแชต LINE</p>
               <p className="mt-1 text-sm text-slate-600">
-                ตอบชื่อและเบอร์ในแชต แล้วรับลิงก์ทดลองใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย
+                {lineOnly
+                  ? "ตอบคำถามสั้น ๆ ในแชต แล้วรับรหัสเข้าใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย"
+                  : "ตอบชื่อและเบอร์ในแชต แล้วรับลิงก์ทดลองใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย"}
               </p>
               <div className="mt-4">
                 <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} />

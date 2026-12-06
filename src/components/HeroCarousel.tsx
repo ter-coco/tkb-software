@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { nextIndex, prevIndex } from "@/lib/carousel";
 import { ProgramIcon } from "./ProgramIcon";
 
@@ -20,12 +20,14 @@ const AUTOPLAY_MS = 5000;
 /**
  * สไลด์ภาพหน้าจอโปรแกรม เลื่อนเองทุก 5 วินาที
  * หยุดเมื่อเมาส์อยู่บน/โฟกัสอยู่ภายใน และไม่เลื่อนเองเลยถ้าผู้ใช้ตั้งค่าลดการเคลื่อนไหว
+ * มีปุ่มหยุด/เล่น (WCAG 2.2.2) และเมื่อผู้ใช้กดเปลี่ยนสไลด์เองแล้ว จะหยุดเลื่อนอัตโนมัติถาวร
  */
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true); // ก่อนรู้ค่าจริง ถือว่าไม่เลื่อนเอง
+  const [stopped, setStopped] = useState(false); // ผู้ใช้กดหยุด หรือกดเปลี่ยนสไลด์เองแล้ว
   const n = slides.length;
 
   useEffect(() => {
@@ -36,7 +38,11 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const paused = hovered || focused || reducedMotion || n <= 1;
+  const paused = stopped || hovered || focused || reducedMotion || n <= 1;
+  const go = (i: number) => {
+    setStopped(true);
+    setIndex(i);
+  };
   useEffect(() => {
     if (paused) return;
     const t = setTimeout(() => setIndex((i) => nextIndex(i, n)), AUTOPLAY_MS);
@@ -46,7 +52,9 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   if (n === 0) return null;
 
   return (
-    <div
+    <section
+      aria-roledescription="carousel"
+      aria-label="โปรแกรมของ TKB Software"
       className="min-w-0"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -62,6 +70,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             <figure
               key={s.slug}
               data-testid="hero-slide"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} จาก ${n}: ${s.shortName}`}
               aria-hidden={active ? "false" : "true"}
               inert={!active}
               className={`col-start-1 row-start-1 min-w-0 transition-opacity duration-700 motion-reduce:transition-none ${
@@ -115,10 +125,20 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 
       {n > 1 ? (
         <div className="mt-4 flex items-center justify-center gap-3">
+          {reducedMotion ? null : (
+            <button
+              type="button"
+              aria-label={stopped ? "เลื่อนสไลด์อัตโนมัติ" : "หยุดเลื่อนสไลด์"}
+              onClick={() => setStopped((v) => !v)}
+              className="grid size-9 place-items-center rounded-full border border-slate-300 bg-white text-slate-700 hover:border-blue-600 hover:text-blue-700"
+            >
+              {stopped ? <Play aria-hidden="true" className="size-4" /> : <Pause aria-hidden="true" className="size-4" />}
+            </button>
+          )}
           <button
             type="button"
             aria-label="สไลด์ก่อนหน้า"
-            onClick={() => setIndex((i) => prevIndex(i, n))}
+            onClick={() => go(prevIndex(index, n))}
             className="grid size-9 place-items-center rounded-full border border-slate-300 bg-white text-slate-700 hover:border-blue-600 hover:text-blue-700"
           >
             <ChevronLeft aria-hidden="true" className="size-5" />
@@ -130,7 +150,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 type="button"
                 aria-label={`ไปที่สไลด์ ${s.shortName}`}
                 aria-current={i === index ? "true" : undefined}
-                onClick={() => setIndex(i)}
+                onClick={() => go(i)}
                 className="grid size-8 place-items-center"
               >
                 <span
@@ -145,13 +165,13 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           <button
             type="button"
             aria-label="สไลด์ถัดไป"
-            onClick={() => setIndex((i) => nextIndex(i, n))}
+            onClick={() => go(nextIndex(index, n))}
             className="grid size-9 place-items-center rounded-full border border-slate-300 bg-white text-slate-700 hover:border-blue-600 hover:text-blue-700"
           >
             <ChevronRight aria-hidden="true" className="size-5" />
           </button>
         </div>
       ) : null}
-    </div>
+    </section>
   );
 }

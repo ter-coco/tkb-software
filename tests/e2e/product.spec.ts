@@ -102,3 +102,9 @@ test("หน้า TKB Engineering ไม่ล้นจอที่ 360 px", as
   await page.goto("/programs/engineering");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("หน้า TKB Engineering: ข้อความสมัครตรงกับที่บอทส่งจริง (รหัสเข้าใช้ ไม่ใช่ลิงก์)", async ({ page }) => {
+  await page.goto("/programs/engineering");
+  await expect(page.locator("#download")).not.toContainText("รับลิงก์ทดลองใช้ทันที");
+  await expect(page.locator("#download")).toContainText("รับรหัสเข้าใช้");
+});

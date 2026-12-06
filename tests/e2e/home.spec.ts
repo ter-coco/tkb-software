@@ -67,3 +67,26 @@ test("404 ภาษาไทย", async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.getByText("ไม่พบหน้านี้")).toBeVisible();
 });
+
+test("สไลด์เป็นภูมิภาคมีชื่อ และมีปุ่มหยุดเลื่อน", async ({ page }) => {
+  await page.goto("/");
+  const region = page.getByRole("region", { name: "โปรแกรมของ TKB Software" });
+  await expect(region).toHaveAttribute("aria-roledescription", "carousel");
+  await expect(visibleSlide(page)).toHaveAttribute("aria-label", "1 จาก 4: TKB POS");
+  await page.mouse.move(0, 0);
+  await page.getByRole("button", { name: "หยุดเลื่อนสไลด์" }).click();
+  await page.mouse.move(0, 0);
+  await page.locator("body").click({ position: { x: 1, y: 1 } }); // ย้ายโฟกัสออก
+  await page.waitForTimeout(6000);
+  await expect(visibleSlide(page)).toContainText("TKB POS");
+  await expect(page.getByRole("button", { name: "เลื่อนสไลด์อัตโนมัติ" })).toBeVisible();
+});
+
+test("กดเปลี่ยนสไลด์เองแล้ว สไลด์หยุดเลื่อนอัตโนมัติ", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "ไปที่สไลด์ TKB Hotel" }).click();
+  await page.mouse.move(0, 0);
+  await page.locator("body").click({ position: { x: 1, y: 1 } });
+  await page.waitForTimeout(6000);
+  await expect(visibleSlide(page)).toContainText("TKB Hotel");
+});
