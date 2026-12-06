@@ -70,3 +70,35 @@ test("TKB Hotel เปิดหน้ารายละเอียดแบบ�
   expect((await page.goto("/programs/hotel"))?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ระบบบริหารจัดการโรงแรมทั้งระบบ PMS Channel Manager");
 });
+
+const engLine = "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร TKB Engineering");
+
+test("หน้า TKB Engineering: สมัครทาง LINE เปิดแอป และสรุปแพ็กเกจ", async ({ page }) => {
+  expect((await page.goto("/programs/engineering"))?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ชุดเครื่องมือวิศวกรรมโยธา");
+  await expect(page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).first()).toHaveAttribute("href", engLine);
+  await expect(page.getByRole("link", { name: "เปิด engineering.tkbcon.com" }).first()).toHaveAttribute(
+    "href",
+    "https://engineering.tkbcon.com",
+  );
+  const pkg = page.locator("#packages");
+  await expect(pkg.locator("tbody tr")).toHaveCount(5);
+  await expect(pkg).toContainText("ฟรี");
+  await expect(pkg).toContainText("Ultra");
+  await expect(pkg).toContainText("100 หน้า/เดือน");
+  await expect(page.locator("main")).toContainText("ครบ 7 วันแล้วใช้แพ็กเกจฟรีต่อได้ไม่จำกัดเวลา");
+  await expect(page.getByRole("link", { name: "ดูแพ็กเกจและราคาในแอป" })).toHaveAttribute("href", "https://engineering.tkbcon.com");
+});
+
+test("หน้า TKB Engineering: ไม่มีฟอร์มบนเว็บ", async ({ page }) => {
+  await page.goto("/programs/engineering");
+  await expect(page.locator("#download form")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /ไม่ใช้ LINE\? กรอกฟอร์ม/ })).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText("หรือกรอกฟอร์มนี้");
+});
+
+test("หน้า TKB Engineering ไม่ล้นจอที่ 360 px", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/programs/engineering");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

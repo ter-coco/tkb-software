@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Download, BellRing, Phone, Rocket } from "lucide-react";
+import { Download, BellRing, ExternalLink, Phone, Rocket } from "lucide-react";
 import { availableProducts, getProduct } from "@/config/products";
 import { getInstaller } from "@/config/installers";
 import { site } from "@/config/site";
@@ -12,6 +12,7 @@ import { FeatureList } from "@/components/FeatureList";
 import { Screenshots } from "@/components/Screenshots";
 import { LeadForm } from "@/components/LeadForm";
 import { ShareToDesktop } from "@/components/ShareToDesktop";
+import { PackageTable } from "@/components/PackageTable";
 
 export const dynamicParams = false;
 
@@ -34,7 +35,9 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
   if (!product || product.status !== "available") notFound();
 
   const cloud = product.delivery === "cloud";
-  const ready = cloud ? Boolean(product.signupUrl) : getInstaller(slug) !== null;
+  const lineOnly = Boolean(product.lineOnly); // สมัครทาง LINE อย่างเดียว ไม่มีฟอร์มบนเว็บ
+  const ready = lineOnly || (cloud ? Boolean(product.signupUrl) : getInstaller(slug) !== null);
+  const appHost = product.appUrl ? new URL(product.appUrl).host : undefined;
   const ctaLabel = !ready
     ? "ลงชื่อรับแจ้งเมื่อพร้อม"
     : cloud
@@ -55,37 +58,45 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <p className="mt-2 text-sm font-semibold text-blue-700">by TKB Software</p>
           <p className="mt-5 max-w-2xl text-lg text-slate-600">{product.tagline}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            {lineSignup ? (
-              <LineSignupButton text={lineSignup} formHref="#download" />
-            ) : null}
-            <Link
-              href="#download"
-              className={
-                lineSignup
-                  ? "inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                  : "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-600/25 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-              }
-            >
-              {!ready ? (
-                <BellRing aria-hidden="true" className="size-5" />
-              ) : cloud ? (
-                <Rocket aria-hidden="true" className="size-5" />
-              ) : (
-                <Download aria-hidden="true" className="size-5" />
-              )}
-              {lineSignup ? "ไม่ใช้ LINE? กรอกฟอร์ม" : ctaLabel}
-            </Link>
+            {lineSignup ? <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} /> : null}
+            {lineOnly ? (
+              product.appUrl ? (
+                <a
+                  href={product.appUrl}
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                >
+                  <ExternalLink aria-hidden="true" className="size-5" />
+                  เปิด {appHost}
+                </a>
+              ) : null
+            ) : (
+              <Link
+                href="#download"
+                className={
+                  lineSignup
+                    ? "inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                    : "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-600/25 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                }
+              >
+                {!ready ? (
+                  <BellRing aria-hidden="true" className="size-5" />
+                ) : cloud ? (
+                  <Rocket aria-hidden="true" className="size-5" />
+                ) : (
+                  <Download aria-hidden="true" className="size-5" />
+                )}
+                {lineSignup ? "ไม่ใช้ LINE? กรอกฟอร์ม" : ctaLabel}
+              </Link>
+            )}
           </div>
           {lineSignup ? (
             <p className="mt-3 text-sm text-slate-600">
-              กดแล้วเปิดแชต LINE {site.linePremiumId} พร้อมข้อความสมัคร (บนคอมพิวเตอร์สแกน QR ด้วยมือถือ) แค่กดส่ง แล้วตอบคำถามสั้น ๆ ในแชต
+              กดแล้วเปิดแชต LINE {site.linePremiumId} พร้อมข้อความสมัคร (บนคอมพิวเตอร์สแกน QR ด้วยมือถือ) แค่กดส่ง แล้วตอบคำถามสั้น ๆ
+              ในแชต
             </p>
           ) : null}
-          {cloud ? null : (
-            <ShareToDesktop
-              url={`${site.siteUrl}/programs/${slug}`}
-              hint="เปิดจากมือถือ? ส่งลิงก์ไปเปิดบนคอมพิวเตอร์"
-            />
+          {cloud || lineOnly ? null : (
+            <ShareToDesktop url={`${site.siteUrl}/programs/${slug}`} hint="เปิดจากมือถือ? ส่งลิงก์ไปเปิดบนคอมพิวเตอร์" />
           )}
         </div>
       </section>
@@ -134,25 +145,51 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
                 ตอบชื่อและเบอร์ในแชต แล้วรับลิงก์ทดลองใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย
               </p>
               <div className="mt-4">
-                <LineSignupButton text={lineSignup} formHref="#download" />
+                <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} />
               </div>
             </div>
           ) : null}
-          {lineSignup ? (
-            <p className="mt-8 max-w-xl font-semibold text-slate-900">หรือกรอกฟอร์มนี้ (ไม่ใช้ LINE)</p>
-          ) : null}
-          <div className={lineSignup ? "mt-3 max-w-xl" : "mt-6 max-w-xl"}>
-            <LeadForm
-              slug={slug}
-              productName={product.fullName}
-              trialDays={product.trialDays}
-              ready={ready}
-              cloud={cloud}
-              steps={product.startSteps}
-            />
-          </div>
+          {lineOnly ? null : (
+            <>
+              {lineSignup ? (
+                <p className="mt-8 max-w-xl font-semibold text-slate-900">หรือกรอกฟอร์มนี้ (ไม่ใช้ LINE)</p>
+              ) : null}
+              <div className={lineSignup ? "mt-3 max-w-xl" : "mt-6 max-w-xl"}>
+                <LeadForm
+                  slug={slug}
+                  productName={product.fullName}
+                  trialDays={product.trialDays}
+                  ready={ready}
+                  cloud={cloud}
+                  steps={product.startSteps}
+                />
+              </div>
+            </>
+          )}
         </div>
       </section>
+
+      {product.packages && product.packages.length > 0 ? (
+        <section id="packages" className={section}>
+          <h2 className={h2}>แพ็กเกจของ {product.shortName}</h2>
+          <p className="mt-2 max-w-3xl text-slate-600">
+            ทดลองใช้ฟรีทุกฟีเจอร์ {product.trialDays} วัน ครบ {product.trialDays} วันแล้วใช้แพ็กเกจฟรีต่อได้ไม่จำกัดเวลา
+            หรืออัปเกรดเพื่อใช้โมดูลเพิ่ม
+          </p>
+          <div className="mt-6 max-w-3xl">
+            <PackageTable packages={product.packages} />
+          </div>
+          {product.appUrl ? (
+            <a
+              href={product.appUrl}
+              className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-800"
+            >
+              ดูแพ็กเกจและราคาในแอป
+              <ExternalLink aria-hidden="true" className="size-4" />
+            </a>
+          ) : null}
+        </section>
+      ) : null}
 
       <section id="requirements" className={section}>
         <h2 className={h2}>ความต้องการของระบบ</h2>
@@ -191,7 +228,9 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <p className="flex items-start gap-2 text-lg font-semibold text-slate-900">
             <Phone aria-hidden="true" className="mt-1 size-5 shrink-0 text-blue-600" />
             <span>
-              ครบ {product.trialDays} วันแล้วอยากใช้ต่อ? แอด LINE {site.lineIds} หรือโทร{" "}
+              {product.packages
+                ? `ครบ ${product.trialDays} วันแล้วใช้แพ็กเกจฟรีต่อได้ไม่จำกัดเวลา อยากอัปเกรด? แอด LINE ${site.lineIds} หรือโทร`
+                : `ครบ ${product.trialDays} วันแล้วอยากใช้ต่อ? แอด LINE ${site.lineIds} หรือโทร`}{" "}
               <a href={site.phoneHref} className="text-blue-700 hover:text-blue-800">
                 {site.phone}
               </a>
