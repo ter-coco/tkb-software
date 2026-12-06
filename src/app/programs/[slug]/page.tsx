@@ -6,6 +6,7 @@ import { availableProducts, getProduct } from "@/config/products";
 import { getInstaller } from "@/config/installers";
 import { site } from "@/config/site";
 import { LineButton } from "@/components/LineButton";
+import { LineSignupButton } from "@/components/LineSignupButton";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { FeatureList } from "@/components/FeatureList";
 import { Screenshots } from "@/components/Screenshots";
@@ -55,7 +56,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <p className="mt-5 max-w-2xl text-lg text-slate-600">{product.tagline}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             {lineSignup ? (
-              <LineButton size="lg" href={site.lineChatUrl(lineSignup)} label="สมัครทดลองใช้ทาง LINE" />
+              <LineSignupButton text={lineSignup} formHref="#download" />
             ) : null}
             <Link
               href="#download"
@@ -77,7 +78,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           </div>
           {lineSignup ? (
             <p className="mt-3 text-sm text-slate-600">
-              กดแล้วเปิดแชต LINE {site.linePremiumId} พร้อมข้อความสมัคร แค่กดส่ง แล้วตอบคำถามสั้น ๆ ในแชต
+              กดแล้วเปิดแชต LINE {site.linePremiumId} พร้อมข้อความสมัคร (บนคอมพิวเตอร์สแกน QR ด้วยมือถือ) แค่กดส่ง แล้วตอบคำถามสั้น ๆ ในแชต
             </p>
           ) : null}
           {cloud ? null : (
@@ -133,7 +134,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
                 ตอบชื่อและเบอร์ในแชต แล้วรับลิงก์ทดลองใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย
               </p>
               <div className="mt-4">
-                <LineButton size="lg" href={site.lineChatUrl(lineSignup)} label="สมัครทดลองใช้ทาง LINE" />
+                <LineSignupButton text={lineSignup} formHref="#download" />
               </div>
             </div>
           ) : null}

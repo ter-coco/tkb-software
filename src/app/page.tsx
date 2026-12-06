@@ -3,8 +3,7 @@ import Link from "next/link";
 import { Check, CirclePlay, Download } from "lucide-react";
 import { getProduct, products } from "@/config/products";
 import { ProductCard } from "@/components/ProductCard";
-import { LineButton } from "@/components/LineButton";
-import { site } from "@/config/site";
+import { LineSignupButton } from "@/components/LineSignupButton";
 
 export default function Home() {
   const pos = getProduct("pos")!;
@@ -34,7 +33,7 @@ export default function Home() {
             <p className="mt-5 max-w-xl text-lg text-slate-600">{pos.tagline}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
               {pos.lineSignupText ? (
-                <LineButton size="lg" href={site.lineChatUrl(pos.lineSignupText)} label="สมัครทดลองใช้ทาง LINE" />
+                <LineSignupButton text={pos.lineSignupText} formHref="/programs/pos#download" />
               ) : null}
               <Link
                 href="/programs/pos#download"

@@ -6,15 +6,18 @@ type Props = {
   href?: string;
   /** lg = ปุ่มหลักของหน้า */
   size?: "md" | "lg";
+  /** ใช้ได้เมื่อเรียกจาก client component (เช่น LineSignupDialog) */
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 };
 
 /** ปุ่ม LINE ของร้าน (เขียว LINE แบบเข้ม --color-line ให้ตัวอักษรขาวผ่าน WCAG AA) */
-export function LineButton({ label = `แอด LINE ${site.linePremiumId}`, href = site.lineUrl, size = "md" }: Props) {
+export function LineButton({ label = `แอด LINE ${site.linePremiumId}`, href = site.lineUrl, size = "md", onClick }: Props) {
   const sizeCls =
     size === "lg" ? "px-6 py-3.5 text-base shadow-md shadow-green-900/20" : "px-4 py-2.5 text-sm shadow-sm";
   return (
     <a
       href={href}
+      onClick={onClick}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center justify-center gap-2 rounded-lg bg-line font-semibold text-white transition-colors hover:bg-line-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line ${sizeCls}`}
