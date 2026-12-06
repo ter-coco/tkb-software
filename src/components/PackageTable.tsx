@@ -9,13 +9,13 @@ export function PackageTable({ packages }: { packages: Pkg[] }) {
       <table className="w-full min-w-[20rem] text-left text-sm">
         <thead className="bg-slate-50 text-slate-700">
           <tr>
-            <th scope="col" className="px-4 py-3 font-semibold">
+            <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
               แพ็กเกจ
             </th>
-            <th scope="col" className="px-4 py-3 font-semibold">
+            <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
               AI อ่านแบบ
             </th>
-            <th scope="col" className="px-4 py-3 font-semibold">
+            <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
               เด่น
             </th>
           </tr>
