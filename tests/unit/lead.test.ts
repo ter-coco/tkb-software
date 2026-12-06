@@ -13,3 +13,5 @@ test("ข้อความผิดพลาดภาษาไทย", () => {
 test("ชื่อยาวเกิน 100", () =>
   expect(validateLead({ ...ok, name: "ก".repeat(101) })).toMatchObject({ ok: false, errors: { name: "ชื่อยาวเกิน 100 ตัวอักษร" } }));
 test("body ไม่ใช่ object", () => expect(validateLead(null).ok).toBe(false));
+test("โปรแกรมที่สมัครทาง LINE อย่างเดียว ส่งฟอร์มเว็บไม่ได้", () =>
+  expect(validateLead({ ...ok, product: "engineering" })).toMatchObject({ ok: false, errors: { product: "ไม่พบโปรแกรมนี้" } }));

@@ -12,6 +12,7 @@ test("โปรแกรมตอนเปิดเว็บ", () => {
     ["pos", "tkb-retail", "available"],
     ["facescan", "tkb-facescan", "available"],
     ["hotel", "tkb-hotel", "available"],
+    ["engineering", "tkb-engineering", "available"],
   ]);
   expect(getProduct("pos")?.fullName).toBe("โปรแกรมร้านค้าปลีก-ขายส่งครบวงจร");
   expect(getProduct("pos")?.trialDays).toBe(15);
@@ -20,7 +21,33 @@ test("โปรแกรมตอนเปิดเว็บ", () => {
   expect(getProduct("hotel")?.delivery).toBe("cloud");
   expect(getProduct("hotel")?.signupUrl).toBe("https://hotel.tkbcon.com/#trial");
   expect(getProduct("nope")).toBeUndefined();
-  expect(availableProducts().map(p => p.slug)).toEqual(["pos", "facescan", "hotel"]);
+  expect(availableProducts().map(p => p.slug)).toEqual(["pos", "facescan", "hotel", "engineering"]);
+});
+test("ป้ายบนการ์ด", () => {
+  for (const s of ["pos", "facescan", "hotel"]) expect(getProduct(s)!.badge).toBe("ทดลองใช้ฟรีทุกฟีเจอร์ 15 วัน");
+  expect(getProduct("engineering")).toMatchObject({
+    badge: "ทดลองใช้ฟรีทุกฟีเจอร์ 7 วัน",
+    badgeNote: "AI อ่านแบบ 5 ภาพ",
+    lineOnly: true,
+    fullName: "ชุดเครื่องมือวิศวกรรมโยธา",
+    lineSignupText: "สมัคร TKB Engineering",
+    appUrl: "https://engineering.tkbcon.com",
+    delivery: "cloud",
+    trialDays: 7,
+  });
+});
+test("ทุกโปรแกรมที่เปิดใช้มีสีประจำโปรแกรมและข้อความสมัคร LINE", () => {
+  for (const p of availableProducts()) {
+    expect(p.accent).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(p.lineSignupText).toMatch(/^สมัคร TKB /);
+  }
+});
+test("ตารางแพ็กเกจ Engineering 5 แพ็กเกจ ไม่มีราคา", () => {
+  const pk = getProduct("engineering")!.packages!;
+  expect(pk.map((x) => [x.name, x.ai])).toEqual([
+    ["ฟรี", "0"], ["BASIC", "10"], ["PRO", "30"], ["MAX", "50"], ["Ultra", "100"],
+  ]);
+  for (const x of pk) expect(`${x.name} ${x.highlight}`).not.toMatch(/บาท|฿/);
 });
 test("โปรแกรมพร้อมใช้มีจุดเด่นอย่างน้อย 6 ข้อ และภาพหน้าจอมี alt", () => {
   for (const p of availableProducts()) {

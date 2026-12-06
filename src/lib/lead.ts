@@ -14,7 +14,9 @@ export function validateLead(
   const errors: Partial<Record<LeadField, string>> = {};
 
   const product = typeof b.product === "string" ? b.product : "";
-  if (getProduct(product)?.status !== "available") errors.product = "ไม่พบโปรแกรมนี้";
+  const p = getProduct(product);
+  // lineOnly = สมัครทาง LINE เท่านั้น (บอทเป็นผู้ออกรหัส) ฟอร์มเว็บจึงไม่รับ
+  if (p?.status !== "available" || p.lineOnly) errors.product = "ไม่พบโปรแกรมนี้";
 
   const name = typeof b.name === "string" ? b.name.trim().replace(/\s+/g, " ") : "";
   if (!name) errors.name = NAME_REQUIRED_MESSAGE;
