@@ -22,10 +22,23 @@ test("คอมพิวเตอร์: ปุ่มสมัครทาง LI
 
 test("คอมพิวเตอร์: กล่อง QR มีทางไปฟอร์ม และใช้ได้ทุกหน้า", async ({ page, isMobile }) => {
   test.skip(isMobile, "เฉพาะคอมพิวเตอร์");
-  await page.goto("/");
+  await page.goto("/programs/pos");
   await page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).first().click();
   const dlg = page.getByRole("dialog");
-  await expect(dlg.getByRole("link", { name: "ไม่ใช้ LINE? กรอกฟอร์มบนเว็บแทน" })).toHaveAttribute("href", "/programs/pos#download");
+  await expect(dlg.getByRole("link", { name: "ไม่ใช้ LINE? กรอกฟอร์มบนเว็บแทน" })).toHaveAttribute("href", "#download");
+  await dlg.getByRole("button", { name: "ปิด" }).click();
+  // หน้าแรก: ปุ่มบนการ์ดเปิดกล่อง QR ของโปรแกรมนั้น และมีทางไปฟอร์มของโปรแกรมนั้น
+  await page.goto("/");
+  await page.getByTestId("product-card").nth(1).getByRole("link", { name: "สมัครทาง LINE" }).click();
+  const cardDlg = page.getByRole("dialog");
+  await expect(cardDlg).toContainText("แล้วพิมพ์ สมัคร TKB FaceScan");
+  await expect(cardDlg.getByRole("link", { name: "ไม่ใช้ LINE? กรอกฟอร์มบนเว็บแทน" })).toHaveAttribute("href", "/programs/facescan#download");
+  await cardDlg.getByRole("button", { name: "ปิด" }).click();
+  // Engineering สมัครทาง LINE อย่างเดียว: ไม่มีทางไปฟอร์ม
+  await page.getByTestId("product-card").nth(3).getByRole("link", { name: "สมัครทาง LINE" }).click();
+  await expect(page.getByRole("dialog")).toContainText("แล้วพิมพ์ สมัคร TKB Engineering");
+  await expect(page.getByRole("dialog").getByRole("link", { name: "ไม่ใช้ LINE? กรอกฟอร์มบนเว็บแทน" })).toHaveCount(0);
+  await page.getByRole("dialog").getByRole("button", { name: "ปิด" }).click();
   for (const [slug, text] of [["facescan", "สมัคร TKB FaceScan"], ["hotel", "สมัคร TKB Hotel"]]) {
     await page.goto(`/programs/${slug}`);
     await page.locator("#download").getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).click();

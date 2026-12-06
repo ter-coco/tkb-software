@@ -1,24 +1,63 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-test("หน้าแรก: hero การ์ด 3 ใบ และติดต่อ", async ({ page }) => {
+const lineUrl = (t: string) => "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent(t);
+const visibleSlide = (page: Page) => page.locator('[data-testid="hero-slide"][aria-hidden="false"]');
+
+test("hero: แบรนด์ ปุ่มสมัคร LINE และสไลด์ 4 โปรแกรม", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: "TKB Software" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).first()).toHaveAttribute(
-    "href",
-    "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร TKB POS"),
-  );
-  await expect(page.getByRole("link", { name: /ไม่ใช้ LINE\? ดาวน์โหลดผ่านฟอร์ม/ })).toHaveAttribute("href", "/programs/pos#download");
+  await expect(page.getByRole("link", { name: "TKB Software" }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("เจ้าของกิจการและวิศวกร");
+  const hero = page.locator("#hero");
+  await expect(hero.getByRole("link", { name: "สมัครทาง LINE" })).toHaveAttribute("href", lineUrl("สมัคร"));
+  await expect(hero.getByRole("link", { name: "ดูโปรแกรมทั้งหมด" })).toHaveAttribute("href", "#programs");
+  await expect(page.getByTestId("hero-slide")).toHaveCount(4);
+  await expect(visibleSlide(page)).toContainText("TKB POS");
+  await page.getByRole("button", { name: "ไปที่สไลด์ TKB Hotel" }).click();
+  await expect(visibleSlide(page)).toContainText("TKB Hotel");
+  await page.getByRole("button", { name: "สไลด์ถัดไป" }).click();
+  await expect(visibleSlide(page)).toContainText("TKB Engineering");
+});
+
+test("สไลด์เลื่อนเองทุก 5 วินาที", async ({ page }) => {
+  await page.goto("/");
+  await expect(visibleSlide(page)).toContainText("TKB POS");
+  await page.mouse.move(0, 0); // เมาส์ไม่อยู่บนสไลด์
+  await expect(visibleSlide(page)).toContainText("TKB FaceScan", { timeout: 7000 });
+});
+
+test("ตั้งค่าลดการเคลื่อนไหว: ไม่เลื่อนเอง แต่กดเปลี่ยนได้", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForTimeout(6000);
+  await expect(visibleSlide(page)).toContainText("TKB POS");
+  await page.getByRole("button", { name: "ไปที่สไลด์ TKB FaceScan" }).click();
+  await expect(visibleSlide(page)).toContainText("TKB FaceScan");
+});
+
+test("การ์ดทุกโปรแกรม พร้อมป้ายและปุ่มสมัคร", async ({ page }) => {
+  await page.goto("/");
   const cards = page.getByTestId("product-card");
-  await expect(cards).toHaveCount(3);
-  await expect(cards.nth(0)).toContainText("TKB POS");
-  await expect(cards.nth(1)).toContainText("TKB FaceScan");
-  await expect(cards.nth(1).getByRole("link", { name: "ดูรายละเอียด" })).toHaveAttribute("href", "/programs/facescan");
-  await expect(cards.nth(2)).toContainText("TKB Hotel");
-  await expect(cards.nth(2).getByRole("link", { name: "ดูรายละเอียด" })).toHaveAttribute("href", "/programs/hotel");
+  await expect(cards).toHaveCount(4);
+  const expected = [
+    ["TKB POS", "pos", "สมัคร TKB POS"],
+    ["TKB FaceScan", "facescan", "สมัคร TKB FaceScan"],
+    ["TKB Hotel", "hotel", "สมัคร TKB Hotel"],
+    ["TKB Engineering", "engineering", "สมัคร TKB Engineering"],
+  ] as const;
+  for (const [i, [name, slug, text]] of expected.entries()) {
+    const card = cards.nth(i);
+    await expect(card).toContainText(name);
+    await expect(card.getByRole("link", { name: "ดูรายละเอียด" })).toHaveAttribute("href", `/programs/${slug}`);
+    await expect(card.getByRole("link", { name: "สมัครทาง LINE" })).toHaveAttribute("href", lineUrl(text));
+  }
+  for (const i of [0, 1, 2]) await expect(cards.nth(i)).toContainText("ทดลองใช้ฟรีทุกฟีเจอร์ 15 วัน");
+  await expect(cards.nth(3)).toContainText("ทดลองใช้ฟรีทุกฟีเจอร์ 7 วัน");
+  await expect(cards.nth(3)).toContainText("AI อ่านแบบ 5 ภาพ");
   await expect(page.locator("#contact")).toContainText("085-977-4474");
 });
 
-test("ไม่มีแนวนอนล้นจอ", async ({ page }) => {
+test("ไม่มีแนวนอนล้นจอที่ 360 px", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
