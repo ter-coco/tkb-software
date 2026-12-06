@@ -108,3 +108,19 @@ test("หน้า TKB Engineering: ข้อความสมัครตร�
   await expect(page.locator("#download")).not.toContainText("รับลิงก์ทดลองใช้ทันที");
   await expect(page.locator("#download")).toContainText("รับรหัสเข้าใช้");
 });
+
+test("หน้าโปรแกรม: ภาพหน้าจออยู่ข้างแบนเนอร์ด้านบน", async ({ page }) => {
+  for (const [slug, name] of [["pos", "TKB POS"], ["facescan", "TKB FaceScan"], ["hotel", "TKB Hotel"], ["engineering", "TKB Engineering"]]) {
+    await page.goto(`/programs/${slug}`);
+    const img = page.locator("#program-hero").getByRole("img", { name: new RegExp(`^หน้าจอ ${name}`) });
+    await expect(img).toBeVisible();
+  }
+});
+
+test("หน้า POS: หัวข้อฟีเจอร์ใช้ไอคอนจากในโปรแกรม แทนเครื่องหมายถูก", async ({ page }) => {
+  await page.goto("/programs/pos");
+  await expect(page.locator("#features [data-feature-icon]")).toHaveCount(11);
+  await expect(page.locator("#features li").first().locator("[data-feature-icon]")).toHaveAttribute("data-feature-icon", "shopping-cart");
+  await page.goto("/programs/facescan"); // ยังไม่กำหนดไอคอน → ใช้เครื่องหมายถูกเดิม
+  await expect(page.locator("#features [data-feature-icon]")).toHaveCount(0);
+});

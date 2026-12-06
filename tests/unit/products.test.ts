@@ -62,3 +62,12 @@ test("TKB Engineering ใช้สีโลโก้จริง (กรอบ�
   expect(eng.accent).toBe("#1a3830");
   expect(eng.iconInk).toBe("#90c5a8");
 });
+
+test("ทุกฟีเจอร์ของ TKB POS มีไอคอนและสีกลุ่มเหมือนในโปรแกรม", () => {
+  const pos = getProduct("pos")!;
+  for (const f of pos.features) {
+    expect(f.icon, f.title).toBeTruthy();
+    expect(f.tone, f.title).toBeTruthy();
+  }
+  expect(pos.features.find((f) => f.title.startsWith("อ่านบิลซื้อ"))).toMatchObject({ icon: "scan-text", tone: "teal" });
+});
