@@ -93,6 +93,7 @@ export const products: Product[] = [
     delivery: "cloud",
     badge: TRIAL_BADGE_15,
     accent: "#0d9488",
+    heroImage: { src: "/screenshots/facescan/hero.png", alt: "หน้าจอ TKB FaceScan: หน้าเข้าสู่ระบบพร้อมบันทึกเวลาล่าสุด", width: 1366, height: 800 },
     features: [
       { title: "สแกนหน้าเข้า-ออกงานอัตโนมัติ", detail: "ตั้งแท็บเล็ตหรือมือถือเป็นจุดสแกน พนักงานแค่หันหน้าเข้ากล้อง ระบบจำหน้าและบันทึกเวลาให้ ไม่ต้องแตะจอหรือใช้บัตร" },
       { title: "หลายสาขา จำกัดรัศมี GPS", detail: "ตั้งได้หลายสาขา/จุดสแกน พร้อมกำหนดรัศมี GPS ของแต่ละที่ กันการสแกนนอกสถานที่" },
@@ -133,6 +134,7 @@ export const products: Product[] = [
     delivery: "cloud",
     badge: TRIAL_BADGE_15,
     accent: "#7c3aed",
+    heroImage: { src: "/screenshots/hotel/hero.png", alt: "หน้าจอ TKB Hotel: เว็บโรงแรมตัวอย่างพร้อมช่องค้นหาห้องว่าง", width: 1366, height: 800 },
     features: [
       { title: "เว็บโรงแรมพร้อมระบบจองห้อง", detail: "ลูกค้าเลือกวัน จำนวนผู้เข้าพักและจำนวนห้อง แล้วจองและแนบสลิปได้เอง ระบบตรวจห้องว่างและคิดราคาตามแผนราคาให้อัตโนมัติ" },
       { title: "ฟรอนต์ เช็คอิน-เช็คเอาท์", detail: "รับจอง walk-in จัดห้อง เช็คอิน เช็คเอาท์ รับมัดจำและยอดคงค้าง พร้อมทะเบียนผู้พักและใบเสร็จ" },
@@ -176,6 +178,7 @@ export const products: Product[] = [
     badge: "ทดลองใช้ฟรีทุกฟีเจอร์ 7 วัน",
     badgeNote: "AI อ่านแบบ 5 ภาพ",
     accent: "#ea580c",
+    heroImage: { src: "/screenshots/engineering/hero.png", alt: "หน้าจอ TKB Engineering: เมนูเครื่องมือวิศวกรรมโยธา", width: 1366, height: 800 },
     features: [
       { title: "ฐานราก F1–F4 และฐานแผ่", detail: "ออกแบบฐานรากบนเสาเข็มและฐานแผ่ ตรวจแรงดันดิน การพลิกคว่ำ เฉือน และเจาะทะลุ ผลตรงกับตาราง Excel ที่ใช้อยู่" },
       { title: "กำลังเสาเข็มและ Blow count", detail: "คำนวณกำลังรับน้ำหนักเสาเข็มจากชั้นดิน (α·Su, SPT-N, β) และ Blow count ตามสูตร Hiley พร้อมฟอร์มบันทึกการตอก" },
