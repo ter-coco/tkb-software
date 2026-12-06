@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Download, BellRing, ExternalLink, Phone, Rocket } from "lucide-react";
@@ -44,60 +45,89 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
       ? `ทดลองใช้ฟรี ${product.trialDays} วัน`
       : `ดาวน์โหลดฟรี ทดลองใช้ ${product.trialDays} วัน`;
   const steps = product.startSteps;
+  const shot = product.pageImage ?? product.heroImage; // ภาพข้างแบนเนอร์ด้านบน
   const lineSignup = ready ? product.lineSignupText : undefined;
   const h2 = "text-2xl font-bold text-slate-900 sm:text-3xl";
   const section = "mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-6";
 
   return (
     <>
-      <section className="border-b border-slate-200 bg-gradient-to-b from-blue-50/70 to-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-          <h1 className="max-w-3xl text-3xl leading-snug font-bold text-slate-900 sm:text-4xl lg:leading-[1.3]">
-            {product.fullName}
-          </h1>
-          <p className="mt-2 text-sm font-semibold text-blue-700">by TKB Software</p>
-          <p className="mt-5 max-w-2xl text-lg text-slate-600">{product.tagline}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            {lineSignup ? <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} /> : null}
-            {lineOnly ? (
-              product.appUrl ? (
-                <a
-                  href={product.appUrl}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+      <section id="program-hero" className="border-b border-slate-200 bg-gradient-to-b from-blue-50/70 to-white">
+        <div
+          className={`mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16 ${
+            shot ? "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]" : ""
+          }`}
+        >
+          <div className="min-w-0">
+            <h1 className="max-w-3xl text-3xl leading-snug font-bold text-slate-900 sm:text-4xl lg:leading-[1.3]">
+              {product.fullName}
+            </h1>
+            <p className="mt-2 text-sm font-semibold text-blue-700">by TKB Software</p>
+            <p className="mt-5 max-w-2xl text-lg text-slate-600">{product.tagline}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              {lineSignup ? <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} /> : null}
+              {lineOnly ? (
+                product.appUrl ? (
+                  <a
+                    href={product.appUrl}
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  >
+                    <ExternalLink aria-hidden="true" className="size-5" />
+                    เปิด {appHost}
+                  </a>
+                ) : null
+              ) : (
+                <Link
+                  href="#download"
+                  className={
+                    lineSignup
+                      ? "inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                      : "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-600/25 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  }
                 >
-                  <ExternalLink aria-hidden="true" className="size-5" />
-                  เปิด {appHost}
-                </a>
-              ) : null
-            ) : (
-              <Link
-                href="#download"
-                className={
-                  lineSignup
-                    ? "inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                    : "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-600/25 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-                }
-              >
-                {!ready ? (
-                  <BellRing aria-hidden="true" className="size-5" />
-                ) : cloud ? (
-                  <Rocket aria-hidden="true" className="size-5" />
-                ) : (
-                  <Download aria-hidden="true" className="size-5" />
-                )}
-                {lineSignup ? "ไม่ใช้ LINE? กรอกฟอร์ม" : ctaLabel}
-              </Link>
+                  {!ready ? (
+                    <BellRing aria-hidden="true" className="size-5" />
+                  ) : cloud ? (
+                    <Rocket aria-hidden="true" className="size-5" />
+                  ) : (
+                    <Download aria-hidden="true" className="size-5" />
+                  )}
+                  {lineSignup ? "ไม่ใช้ LINE? กรอกฟอร์ม" : ctaLabel}
+                </Link>
+              )}
+            </div>
+            {lineSignup ? (
+              <p className="mt-3 text-sm text-slate-600">
+                กดแล้วเปิดแชต LINE {site.linePremiumId} พร้อมข้อความสมัคร (บนคอมพิวเตอร์สแกน QR ด้วยมือถือ) แค่กดส่ง แล้วตอบคำถามสั้น ๆ
+                ในแชต
+              </p>
+            ) : null}
+            {cloud || lineOnly ? null : (
+              <ShareToDesktop url={`${site.siteUrl}/programs/${slug}`} hint="เปิดจากมือถือ? ส่งลิงก์ไปเปิดบนคอมพิวเตอร์" />
             )}
           </div>
-          {lineSignup ? (
-            <p className="mt-3 text-sm text-slate-600">
-              กดแล้วเปิดแชต LINE {site.linePremiumId} พร้อมข้อความสมัคร (บนคอมพิวเตอร์สแกน QR ด้วยมือถือ) แค่กดส่ง แล้วตอบคำถามสั้น ๆ
-              ในแชต
-            </p>
+          {shot ? (
+            <figure className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/15">
+              <div
+                aria-hidden="true"
+                className="flex items-center gap-2 border-b border-slate-200 bg-slate-100 px-4 py-2.5"
+              >
+                <span className="size-3 rounded-full bg-slate-300" />
+                <span className="size-3 rounded-full bg-slate-300" />
+                <span className="size-3 rounded-full bg-slate-300" />
+                <span className="ml-2 truncate text-xs font-semibold text-slate-500">{product.shortName}</span>
+              </div>
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+                priority
+                sizes="(min-width: 1152px) 560px, (min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full"
+              />
+            </figure>
           ) : null}
-          {cloud || lineOnly ? null : (
-            <ShareToDesktop url={`${site.siteUrl}/programs/${slug}`} hint="เปิดจากมือถือ? ส่งลิงก์ไปเปิดบนคอมพิวเตอร์" />
-          )}
         </div>
       </section>
 
