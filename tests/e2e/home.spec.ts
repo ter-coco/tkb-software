@@ -3,7 +3,11 @@ import { test, expect } from "@playwright/test";
 test("หน้าแรก: hero การ์ด 3 ใบ และติดต่อ", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: "TKB Software" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /ดาวน์โหลดทดลองใช้/ }).first()).toHaveAttribute("href", "/programs/pos#download");
+  await expect(page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).first()).toHaveAttribute(
+    "href",
+    "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร TKB POS"),
+  );
+  await expect(page.getByRole("link", { name: /ไม่ใช้ LINE\? ดาวน์โหลดผ่านฟอร์ม/ })).toHaveAttribute("href", "/programs/pos#download");
   const cards = page.getByTestId("product-card");
   await expect(cards).toHaveCount(3);
   await expect(cards.nth(0)).toContainText("TKB POS");

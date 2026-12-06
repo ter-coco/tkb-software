@@ -1,15 +1,23 @@
 import { site } from "@/config/site";
 
-type Props = { label?: string };
+type Props = {
+  label?: string;
+  /** ลิงก์ปลายทาง (ไม่ใส่ = หน้าเพิ่มเพื่อน) เช่น site.lineChatUrl("สมัคร TKB POS") */
+  href?: string;
+  /** lg = ปุ่มหลักของหน้า */
+  size?: "md" | "lg";
+};
 
-/** ปุ่มแอด LINE ของร้าน (เขียว LINE แบบเข้ม --color-line ให้ตัวอักษรขาวผ่าน WCAG AA) */
-export function LineButton({ label = `แอด LINE ${site.linePremiumId}` }: Props) {
+/** ปุ่ม LINE ของร้าน (เขียว LINE แบบเข้ม --color-line ให้ตัวอักษรขาวผ่าน WCAG AA) */
+export function LineButton({ label = `แอด LINE ${site.linePremiumId}`, href = site.lineUrl, size = "md" }: Props) {
+  const sizeCls =
+    size === "lg" ? "px-6 py-3.5 text-base shadow-md shadow-green-900/20" : "px-4 py-2.5 text-sm shadow-sm";
   return (
     <a
-      href={site.lineUrl}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center justify-center gap-2 rounded-lg bg-line px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-line-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line"
+      className={`inline-flex items-center justify-center gap-2 rounded-lg bg-line font-semibold text-white transition-colors hover:bg-line-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line ${sizeCls}`}
     >
       <LineIcon />
       <span>{label}</span>

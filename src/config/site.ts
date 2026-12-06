@@ -12,6 +12,8 @@ export const site = {
   /** ข้อความแสดง LINE ID ทั้งสองแบบ ใช้ในประโยค */
   lineIds,
   lineUrl: "https://line.me/R/ti/p/%40793lptfr",
+  /** เปิดแชต LINE OA พร้อมพิมพ์ข้อความให้ (บอทใน tkb-console รับคำว่า "สมัคร …") */
+  lineChatUrl: (text: string) => `https://line.me/R/oaMessage/%40793lptfr/?${encodeURIComponent(text)}`,
   phone: "085-977-4474",
   phoneHref: "tel:0859774474",
   // TODO(ก่อนเปิดจริง): ยืนยันชื่อนิติบุคคล

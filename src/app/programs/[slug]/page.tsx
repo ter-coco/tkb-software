@@ -40,6 +40,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
       ? `ทดลองใช้ฟรี ${product.trialDays} วัน`
       : `ดาวน์โหลดฟรี ทดลองใช้ ${product.trialDays} วัน`;
   const steps = product.startSteps;
+  const lineSignup = ready ? product.lineSignupText : undefined;
   const h2 = "text-2xl font-bold text-slate-900 sm:text-3xl";
   const section = "mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-6";
 
@@ -53,9 +54,16 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <p className="mt-2 text-sm font-semibold text-blue-700">by TKB Software</p>
           <p className="mt-5 max-w-2xl text-lg text-slate-600">{product.tagline}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
+            {lineSignup ? (
+              <LineButton size="lg" href={site.lineChatUrl(lineSignup)} label="สมัครทดลองใช้ทาง LINE" />
+            ) : null}
             <Link
               href="#download"
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-600/25 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className={
+                lineSignup
+                  ? "inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-base font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  : "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-600/25 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              }
             >
               {!ready ? (
                 <BellRing aria-hidden="true" className="size-5" />
@@ -64,10 +72,14 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
               ) : (
                 <Download aria-hidden="true" className="size-5" />
               )}
-              {ctaLabel}
+              {lineSignup ? "ไม่ใช้ LINE? กรอกฟอร์ม" : ctaLabel}
             </Link>
-            <LineButton label="สอบถาม / ซื้อลิขสิทธิ์" />
           </div>
+          {lineSignup ? (
+            <p className="mt-3 text-sm text-slate-600">
+              กดแล้วเปิดแชต LINE {site.linePremiumId} พร้อมข้อความสมัคร แค่กดส่ง แล้วตอบคำถามสั้น ๆ ในแชต
+            </p>
+          ) : null}
           {cloud ? null : (
             <ShareToDesktop
               url={`${site.siteUrl}/programs/${slug}`}
@@ -114,7 +126,21 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
                 ? "ลงชื่อรับแจ้งเมื่อเปิดให้ทดลองใช้"
                 : "ลงชื่อรับแจ้งเมื่อพร้อมดาวน์โหลด"}
           </h2>
-          <div className="mt-6 max-w-xl">
+          {lineSignup ? (
+            <div className="mt-6 max-w-xl rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
+              <p className="font-semibold text-slate-900">เร็วที่สุด: สมัครในแชต LINE</p>
+              <p className="mt-1 text-sm text-slate-600">
+                ตอบชื่อและเบอร์ในแชต แล้วรับลิงก์ทดลองใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย
+              </p>
+              <div className="mt-4">
+                <LineButton size="lg" href={site.lineChatUrl(lineSignup)} label="สมัครทดลองใช้ทาง LINE" />
+              </div>
+            </div>
+          ) : null}
+          {lineSignup ? (
+            <p className="mt-8 max-w-xl font-semibold text-slate-900">หรือกรอกฟอร์มนี้ (ไม่ใช้ LINE)</p>
+          ) : null}
+          <div className={lineSignup ? "mt-3 max-w-xl" : "mt-6 max-w-xl"}>
             <LeadForm
               slug={slug}
               productName={product.fullName}

@@ -13,7 +13,14 @@ test("หน้า POS มีครบทุกส่วน", async ({ page }) =
   await expect(page.locator("#install a[href='/install']")).toBeVisible();
   await expect(page.getByRole("link", { name: /LINE/ }).first()).toBeVisible();
   // installers.ts มีตัวติดตั้ง POS แล้ว → ปุ่มหัวหน้าเป็นโหมดดาวน์โหลด
-  await expect(page.getByRole("link", { name: "ดาวน์โหลดฟรี ทดลองใช้ 15 วัน" })).toHaveAttribute("href", "#download");
+  // ปุ่มหลัก = สมัครทาง LINE (เปิดแชตพร้อมข้อความ) · ฟอร์มเป็นทางสำรอง
+  const lineUrl = "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร TKB POS");
+  const lineBtns = page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" });
+  await expect(lineBtns).toHaveCount(2); // หัวหน้า + กล่องใน #download
+  await expect(lineBtns.first()).toHaveAttribute("href", lineUrl);
+  await expect(page.getByRole("link", { name: "ไม่ใช้ LINE? กรอกฟอร์ม" })).toHaveAttribute("href", "#download");
+  await expect(page.locator("#download")).toContainText("หรือกรอกฟอร์มนี้ (ไม่ใช้ LINE)");
+  await expect(page.locator("#download").getByRole("button", { name: "ดาวน์โหลดฟรี ทดลองใช้ 15 วัน" })).toBeVisible();
   await expect(page.locator("#download form")).toHaveCount(1);
   await expect(page.locator("#screenshots a[target='_blank']")).toHaveCount(2);
 });
@@ -23,7 +30,11 @@ test("หน้า FaceScan: ระบบคลาวด์ สมัครท�
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ระบบสแกนหน้าลงเวลาพนักงาน");
   await expect(page.locator("#features li")).toHaveCount(10);
   await expect(page.locator("#screenshots")).toHaveCount(0); // ยังไม่มีภาพ → ซ่อน
-  await expect(page.getByRole("link", { name: "ทดลองใช้ฟรี 15 วัน" })).toHaveAttribute("href", "#download");
+  await expect(page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).first()).toHaveAttribute(
+    "href",
+    "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร TKB FaceScan"),
+  );
+  await expect(page.getByRole("link", { name: "ไม่ใช้ LINE? กรอกฟอร์ม" })).toHaveAttribute("href", "#download");
   await expect(page.locator("#download h2")).toHaveText("สมัครทดลองใช้ฟรี 15 วัน");
   await expect(page.locator("#download").getByRole("button", { name: "สมัครทดลองใช้ฟรี 15 วัน" })).toBeVisible();
   await expect(page.locator("#install")).toContainText("เริ่มใช้งานใน 3 ขั้นตอน");

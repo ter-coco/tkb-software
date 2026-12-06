@@ -16,6 +16,8 @@ export type Product = {
   delivery?: "desktop" | "cloud";
   /** cloud: หน้าสมัครทดลองใช้ (ใส่แล้ว = เปิดให้ทดลอง · ไม่ใส่ = โหมดลงชื่อรับแจ้ง) */
   signupUrl?: string;
+  /** ข้อความที่พิมพ์ให้ในแชต LINE OA เพื่อเริ่มสมัคร (ต้องตรงกับ PROGRAMS[].text ใน tkb-console/src/lib/signup/copy.ts) */
+  lineSignupText?: string;
   /** ขั้นตอนเริ่มใช้งานแบบสั้นในหน้ารายละเอียด */
   startSteps: string[];
 };
@@ -23,6 +25,7 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "pos",
+    lineSignupText: "สมัคร TKB POS",
     code: "tkb-retail",
     fullName: "โปรแกรมร้านค้าปลีก-ขายส่งครบวงจร",
     shortName: "TKB POS",
@@ -59,6 +62,7 @@ export const products: Product[] = [
   {
     // ที่มา: C:\dev\tkb-facescan (README, PLAN.md, src/modules/hr) · ระบบจริงอยู่ที่ facescan.tkbcon.com
     slug: "facescan",
+    lineSignupText: "สมัคร TKB FaceScan",
     signupUrl: "https://facescan.tkbcon.com/signup",
     code: "tkb-facescan",
     fullName: "ระบบสแกนหน้าลงเวลาพนักงาน",
@@ -96,6 +100,7 @@ export const products: Product[] = [
   {
     // ที่มา: C:\dev\tkb-hotel (สำเนาระบบที่ใช้จริงที่ Curva Beach Hotel) · เดโมอยู่ที่ hotel.tkbcon.com รีเซ็ตข้อมูลทุกคืน 03:00 น.
     slug: "hotel",
+    lineSignupText: "สมัคร TKB Hotel",
     signupUrl: "https://hotel.tkbcon.com/#trial",
     code: "tkb-hotel",
     fullName: "ระบบบริหารจัดการโรงแรมทั้งระบบ PMS Channel Manager",

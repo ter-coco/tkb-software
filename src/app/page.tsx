@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Check, CirclePlay, Download } from "lucide-react";
 import { getProduct, products } from "@/config/products";
 import { ProductCard } from "@/components/ProductCard";
+import { LineButton } from "@/components/LineButton";
+import { site } from "@/config/site";
 
 export default function Home() {
   const pos = getProduct("pos")!;
@@ -31,12 +33,15 @@ export default function Home() {
             </h1>
             <p className="mt-5 max-w-xl text-lg text-slate-600">{pos.tagline}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              {pos.lineSignupText ? (
+                <LineButton size="lg" href={site.lineChatUrl(pos.lineSignupText)} label="สมัครทดลองใช้ทาง LINE" />
+              ) : null}
               <Link
                 href="/programs/pos#download"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-md shadow-blue-600/25 transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="inline-flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-800"
               >
                 <Download aria-hidden="true" className="size-5" />
-                ดาวน์โหลดทดลองใช้
+                ไม่ใช้ LINE? ดาวน์โหลดผ่านฟอร์ม
               </Link>
               {pos.youtubeId ? (
                 <Link
