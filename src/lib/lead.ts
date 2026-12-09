@@ -5,7 +5,19 @@ export const NAME_REQUIRED_MESSAGE = "กรุณากรอกชื่อ";
 export const CONSENT_REQUIRED_MESSAGE = "กรุณาติ๊กยินยอมก่อนส่งข้อมูล";
 
 export type LeadField = "product" | "name" | "phone" | "consent";
-export type LeadInput = { product: string; name: string; phone: string; consent: true; website: string };
+export type LeadInput = {
+  product: string;
+  name: string;
+  phone: string;
+  consent: true;
+  website: string;
+  /** รหัส event เดียวกับที่ Pixel ฝั่งเบราว์เซอร์ใช้ (ให้ Meta ตัดซ้ำ) · ไม่มี/ผิดรูปแบบ = undefined */
+  eventId?: string;
+  /** ยอมรับคุกกี้/โฆษณาแล้ว (แบนเนอร์คุกกี้) — false = ไม่ส่งอะไรให้ Meta */
+  adConsent: boolean;
+};
+
+const EVENT_ID_RE = /^[A-Za-z0-9-]{8,64}$/;
 
 export function validateLead(
   body: unknown,
@@ -29,5 +41,7 @@ export function validateLead(
 
   if (Object.keys(errors).length > 0 || !phone) return { ok: false, errors };
   const website = typeof b.website === "string" ? b.website : "";
-  return { ok: true, value: { product, name, phone, consent: true, website } };
+  const eventId = typeof b.eventId === "string" && EVENT_ID_RE.test(b.eventId) ? b.eventId : undefined;
+  const adConsent = b.adConsent === true;
+  return { ok: true, value: { product, name, phone, consent: true, website, eventId, adConsent } };
 }

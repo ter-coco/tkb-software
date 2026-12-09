@@ -3,6 +3,8 @@ import { IBM_Plex_Sans_Thai } from "next/font/google";
 import { site } from "@/config/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MetaPixel } from "@/components/MetaPixel";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import "./globals.css";
 
 const plexThai = IBM_Plex_Sans_Thai({
@@ -42,6 +44,8 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <ConsentBanner />
+        <MetaPixel />
       </body>
     </html>
   );

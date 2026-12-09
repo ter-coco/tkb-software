@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { site } from "@/config/site";
 import { LineButton } from "./LineButton";
 import { isMobileDevice } from "@/lib/device";
+import { trackPixel } from "@/lib/meta-pixel";
 
 type Props = {
   url: string;
@@ -21,6 +22,8 @@ export function LineSignupDialog({ url, qrSvg, text, formHref, size, label = "�
   const [copied, setCopied] = useState(false);
 
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    // วัดผลแอด: กดสมัครทาง LINE (ช่องทางหลัก) — ส่งเฉพาะเมื่อยอมรับคุกกี้ · ไม่มี CAPI เพราะไม่ผ่านเซิร์ฟเวอร์เรา
+    trackPixel("Contact", { content_name: text.replace(/^สมัคร\s*/, "") || "ไม่ระบุโปรแกรม", content_category: "line_signup" });
     if (isMobileDevice(navigator.userAgent, navigator.maxTouchPoints ?? 0)) return; // มือถือ: ไปแชต LINE ตามลิงก์
     e.preventDefault();
     setCopied(false);

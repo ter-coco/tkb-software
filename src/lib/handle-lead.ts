@@ -9,6 +9,18 @@ export type LeadDeps = {
   notify: (text: string) => Promise<void>;
   installer: (slug: string) => { url: string; fileName: string; sizeMb: number } | null;
   now: () => Date;
+  /** วัดผลโฆษณา (Meta Conversions API) — เรียกเฉพาะเมื่อบันทึก lead ใหม่สำเร็จ ได้ทางทดลองใช้ และผู้ใช้ยอมรับคุกกี้/โฆษณา
+   *  ต้องไม่บล็อก response (route ส่งผ่าน after()) */
+  track?: (ev: LeadTrackEvent) => void;
+};
+
+export type LeadTrackEvent = {
+  eventId: string;
+  /** เบอร์ 10 หลัก (ยังไม่ hash) */
+  phone: string;
+  slug: string;
+  productCode: string;
+  productName: string;
 };
 
 export type LeadResponse =
@@ -71,6 +83,21 @@ export async function handleLead(
     await deps.notify(formatLeadMessage(lead, product.shortName, deps.now(), { cloud }));
   } catch (e) {
     console.error("LINE notify failed", e);
+  }
+
+  // ไม่ยินยอม = ไม่ส่งอะไรให้ Meta · กรณีรับแจ้ง (notify) ไม่นับเป็น Lead
+  if (gotTrial && input.adConsent && deps.track) {
+    try {
+      deps.track({
+        eventId: input.eventId ?? crypto.randomUUID(),
+        phone: input.phone,
+        slug: product.slug,
+        productCode: product.code,
+        productName: product.shortName,
+      });
+    } catch (e) {
+      console.error("lead track failed", e);
+    }
   }
   return { status: 200, body: result };
 }

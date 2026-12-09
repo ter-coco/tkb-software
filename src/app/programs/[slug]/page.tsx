@@ -14,6 +14,7 @@ import { Screenshots } from "@/components/Screenshots";
 import { LeadForm } from "@/components/LeadForm";
 import { ShareToDesktop } from "@/components/ShareToDesktop";
 import { PackageTable } from "@/components/PackageTable";
+import { TrackViewContent } from "@/components/TrackViewContent";
 
 export const dynamicParams = false;
 
@@ -52,6 +53,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
 
   return (
     <>
+      <TrackViewContent slug={product.slug} name={product.shortName} />
       <section id="program-hero" className="border-b border-slate-200 bg-gradient-to-b from-blue-50/70 to-white">
         <div
           className={`mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16 ${
@@ -190,6 +192,8 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
                 <LeadForm
                   slug={slug}
                   productName={product.fullName}
+                  trackName={product.shortName}
+                  trackCategory={product.code}
                   trialDays={product.trialDays}
                   ready={ready}
                   cloud={cloud}

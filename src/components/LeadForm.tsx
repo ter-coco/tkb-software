@@ -9,10 +9,15 @@ import type { LeadResponse } from "@/lib/handle-lead";
 import { LineButton } from "@/components/LineButton";
 import { NextSteps } from "@/components/NextSteps";
 import { ShareToDesktop } from "@/components/ShareToDesktop";
+import { getAdConsent } from "@/lib/ad-consent";
+import { newEventId, trackPixel } from "@/lib/meta-pixel";
 
 type Props = {
   slug: string;
   productName: string;
+  /** ชื่อสั้นของโปรแกรม/รหัสโปรแกรม สำหรับวัดผลโฆษณา (Lead) */
+  trackName?: string;
+  trackCategory?: string;
   trialDays: number;
   ready: boolean;
   /** ระบบคลาวด์: ปุ่มเป็น "สมัครทดลองใช้" และหลังส่งพาไปหน้าสมัคร */
@@ -30,7 +35,7 @@ const inputCls =
   "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600 aria-[invalid=true]:border-red-600";
 const errCls = "mt-1 text-sm font-medium text-red-700";
 
-export function LeadForm({ slug, productName, trialDays, ready, cloud = false, steps = [] }: Props) {
+export function LeadForm({ slug, productName, trackName, trackCategory, trialDays, ready, cloud = false, steps = [] }: Props) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
@@ -63,14 +68,20 @@ export function LeadForm({ slug, productName, trialDays, ready, cloud = false, s
 
     sending.current = true;
     setPending(true);
+    // รหัสเดียวกันส่งทั้ง Pixel (browser) และ Conversions API (server) เพื่อให้ Meta ตัดซ้ำ
+    const eventId = newEventId();
+    const adConsent = getAdConsent() === "granted";
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ product: slug, name, phone, consent: true, website }),
+        body: JSON.stringify({ product: slug, name, phone, consent: true, website, eventId, adConsent }),
       });
       const data = (await res.json()) as LeadResponse;
       if (data.ok) {
+        if (data.mode === "download" || data.mode === "signup") {
+          trackPixel("Lead", { content_name: trackName ?? productName, content_category: trackCategory ?? slug }, eventId);
+        }
         setDone(data);
       } else {
         setErrors(data.errors ?? {});

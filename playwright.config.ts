@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 // พอร์ต 3000 ในเครื่องนี้มีแอปอื่นใช้อยู่ จึงให้ e2e รันบนพอร์ตแยก (ตั้ง E2E_PORT ได้)
 const port = Number(process.env.E2E_PORT ?? 3100);
 const baseURL = `http://localhost:${port}`;
+/** Pixel ID ปลอมสำหรับเทสต์ (ไม่มีอยู่จริงที่ Meta) · เทสต์ทุกตัวไม่ยิงไป facebook จริง (ดู meta-pixel.spec.ts) */
+export const TEST_PIXEL_ID = "1234567890";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -13,6 +15,18 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "retain-on-failure",
+    // ตอบแบนเนอร์คุกกี้ว่า "ปฏิเสธ" ไว้ก่อน ไม่ให้แบนเนอร์บังปุ่มในเทสต์อื่น (meta-pixel.spec.ts ล้างค่านี้เอง)
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: baseURL,
+          localStorage: [
+            { name: "tkb-ad-consent", value: JSON.stringify({ choice: "denied", version: "2026-12-09", at: "2026-12-09T00:00:00Z" }) },
+          ],
+        },
+      ],
+    },
   },
   projects: [
     {
@@ -30,5 +44,6 @@ export default defineConfig({
     // ไม่ใช้ server ที่รันค้างอยู่ เพื่อไม่ให้เผลอทดสอบกับแอปอื่นบนพอร์ตเดียวกัน
     reuseExistingServer: false,
     timeout: 180_000,
+    env: { NEXT_PUBLIC_META_PIXEL_ID: TEST_PIXEL_ID },
   },
 });

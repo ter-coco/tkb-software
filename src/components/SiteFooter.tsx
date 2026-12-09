@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { site } from "@/config/site";
 import { LineButton } from "./LineButton";
+import { CookieSettingsLink } from "./CookieSettingsLink";
 
 export function SiteFooter() {
   return (
@@ -41,6 +42,7 @@ export function SiteFooter() {
             <Link href="/terms" className="underline underline-offset-4 hover:text-blue-700">
               ข้อกำหนดการใช้งาน TKB Engineering
             </Link>
+            <CookieSettingsLink />
           </p>
         </div>
       </div>

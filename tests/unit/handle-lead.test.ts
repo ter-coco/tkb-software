@@ -81,3 +81,54 @@ test("โปรแกรมที่ไม่มี: 400 ไม่บันท�
   }
   expect(inserted).toEqual([]);
 });
+
+describe("วัดผลโฆษณา (track → Meta CAPI)", () => {
+  const id = "3f2a6c1e-9b7d-4c1a-8f00-123456789abc";
+  const consented = { ...body, eventId: id, adConsent: true };
+  function withTrack(over: Partial<LeadDeps> = {}) {
+    const events: unknown[] = [];
+    const x = deps({ track: ev => { events.push(ev); }, ...over });
+    return { ...x, events };
+  }
+  test("ยินยอม + บันทึกใหม่สำเร็จ: เรียกครั้งเดียวด้วย eventId เดียวกับ browser", async () => {
+    const { d, events } = withTrack();
+    await handleLead(consented, "UA", d);
+    expect(events).toEqual([{ eventId: id, phone: "0859774474", slug: "pos", productCode: "tkb-retail", productName: "TKB POS" }]);
+  });
+  test("ระบบคลาวด์ (mode signup) ก็นับ", async () => {
+    const { d, events } = withTrack();
+    await handleLead({ ...consented, product: "facescan" }, "", d);
+    expect(events).toHaveLength(1);
+  });
+  test("ไม่มี eventId: สร้างให้ใหม่", async () => {
+    const { d, events } = withTrack();
+    await handleLead({ ...body, adConsent: true }, "", d);
+    expect((events[0] as { eventId: string }).eventId).toMatch(/^[0-9a-f-]{36}$/);
+  });
+  test("ไม่ยินยอม: ไม่เรียก", async () => {
+    const { d, events } = withTrack();
+    await handleLead({ ...consented, adConsent: false }, "", d);
+    expect(events).toHaveLength(0);
+  });
+  test("honeypot / ซ้ำใน 10 นาที / notify / insert ล้ม: ไม่เรียก", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const cases: [object, Partial<LeadDeps>][] = [
+      [{ ...consented, website: "spam" }, {}],
+      [consented, { repo: { insert: async () => {}, existsRecent: async () => true } }],
+      [consented, { installer: () => null }],
+      [consented, { repo: { insert: async () => { throw new Error("db"); }, existsRecent: async () => false } }],
+    ];
+    for (const [b, over] of cases) {
+      const { d, events } = withTrack(over);
+      await handleLead(b, "", d);
+      expect(events).toHaveLength(0);
+    }
+    err.mockRestore();
+  });
+  test("track พัง: ผู้ใช้ยังได้ลิงก์", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { d } = deps({ track: () => { throw new Error("x"); } });
+    expect((await handleLead(consented, "", d)).body).toMatchObject({ ok: true, mode: "download" });
+    err.mockRestore();
+  });
+});
