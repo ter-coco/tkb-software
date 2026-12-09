@@ -132,3 +132,12 @@ describe("วัดผลโฆษณา (track → Meta CAPI)", () => {
     err.mockRestore();
   });
 });
+
+test("มาจากแอด: บันทึก UTM · ไม่มี = ไม่ใส่", async () => {
+  const { d, inserted } = deps();
+  await handleLead({ ...body, utm: { source: "facebook", medium: "paid", campaign: "pos-trial-2612", content: "Shot1" } }, "", d);
+  expect(inserted[0]).toMatchObject({ utmSource: "facebook", utmMedium: "paid", utmCampaign: "pos-trial-2612", utmContent: "shot1" });
+  const x = deps();
+  await handleLead({ ...body, utm: { campaign: "<bad>" } }, "", x.d);
+  expect(x.inserted[0]).not.toHaveProperty("utmCampaign");
+});

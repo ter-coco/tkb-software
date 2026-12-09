@@ -1,5 +1,6 @@
 import { getProduct } from "@/config/products";
 import { normalizeThaiPhone } from "@/lib/phone";
+import { clean, type Utm } from "@/lib/utm";
 
 export const NAME_REQUIRED_MESSAGE = "กรุณากรอกชื่อ";
 export const CONSENT_REQUIRED_MESSAGE = "กรุณาติ๊กยินยอมก่อนส่งข้อมูล";
@@ -15,6 +16,8 @@ export type LeadInput = {
   eventId?: string;
   /** ยอมรับคุกกี้/โฆษณาแล้ว (แบนเนอร์คุกกี้) — false = ไม่ส่งอะไรให้ Meta */
   adConsent: boolean;
+  /** แคมเปญแอดที่พามา (ไม่มี/ผิดรูปแบบ = undefined) */
+  utm?: Utm;
 };
 
 const EVENT_ID_RE = /^[A-Za-z0-9-]{8,64}$/;
@@ -43,5 +46,6 @@ export function validateLead(
   const website = typeof b.website === "string" ? b.website : "";
   const eventId = typeof b.eventId === "string" && EVENT_ID_RE.test(b.eventId) ? b.eventId : undefined;
   const adConsent = b.adConsent === true;
-  return { ok: true, value: { product, name, phone, consent: true, website, eventId, adConsent } };
+  const utm = clean(b.utm) ?? undefined;
+  return { ok: true, value: { product, name, phone, consent: true, website, eventId, adConsent, utm } };
 }

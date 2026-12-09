@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MetaPixel } from "@/components/MetaPixel";
 import { ConsentBanner } from "@/components/ConsentBanner";
+import { UtmCapture } from "@/components/UtmCapture";
 import "./globals.css";
 
 const plexThai = IBM_Plex_Sans_Thai({
@@ -46,6 +47,7 @@ export default function RootLayout({
         <SiteFooter />
         <ConsentBanner />
         <MetaPixel />
+        <UtmCapture />
       </body>
     </html>
   );

@@ -1,10 +1,12 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { site } from "@/config/site";
 import { LineButton } from "./LineButton";
 import { isMobileDevice } from "@/lib/device";
 import { trackPixel } from "@/lib/meta-pixel";
+import { useUtm } from "@/lib/utm-client";
+import { withCampaign } from "@/lib/utm";
 
 type Props = {
   url: string;
@@ -16,14 +18,34 @@ type Props = {
   label?: string;
 };
 
-export function LineSignupDialog({ url, qrSvg, text, formHref, size, label = "สมัครทดลองใช้ทาง LINE" }: Props) {
+export function LineSignupDialog({ url: baseUrl, qrSvg: baseQr, text: baseText, formHref, size, label = "สมัครทดลองใช้ทาง LINE" }: Props) {
+  // มาจากแอด: ต่อท้ายข้อความด้วย #แคมเปญ ให้บอทรู้ที่มา · ไม่ได้มาจากแอด = ข้อความ/ลิงก์/QR เดิมจากเซิร์ฟเวอร์
+  const campaign = useUtm()?.campaign;
+  const text = withCampaign(baseText, campaign);
+  const url = campaign ? site.lineChatUrl(text) : baseUrl;
+  const [qr, setQr] = useState({ url: baseUrl, svg: baseQr });
+  useEffect(() => {
+    if (!campaign) return;
+    let alive = true;
+    import("qrcode")
+      .then((Q) => Q.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M" }))
+      .then((svg) => {
+        if (alive) setQr({ url, svg });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [campaign, url]);
+  // QR ยังไม่ตรงกับลิงก์ (กำลังสร้าง) → ใช้ของเดิมไปก่อน
+  const qrSvg = qr.url === url ? qr.svg : baseQr;
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId(); // หน้าเดียวมีหลายปุ่ม/หลายกล่อง จึงต้องไม่ใช้ id ซ้ำ
   const [copied, setCopied] = useState(false);
 
   function onClick(e: React.MouseEvent<HTMLAnchorElement>) {
     // วัดผลแอด: กดสมัครทาง LINE (ช่องทางหลัก) — ส่งเฉพาะเมื่อยอมรับคุกกี้ · ไม่มี CAPI เพราะไม่ผ่านเซิร์ฟเวอร์เรา
-    trackPixel("Contact", { content_name: text.replace(/^สมัคร\s*/, "") || "ไม่ระบุโปรแกรม", content_category: "line_signup" });
+    trackPixel("Contact", { content_name: baseText.replace(/^สมัคร\s*/, "") || "ไม่ระบุโปรแกรม", content_category: "line_signup" });
     if (isMobileDevice(navigator.userAgent, navigator.maxTouchPoints ?? 0)) return; // มือถือ: ไปแชต LINE ตามลิงก์
     e.preventDefault();
     setCopied(false);

@@ -10,6 +10,7 @@ import { LineButton } from "@/components/LineButton";
 import { NextSteps } from "@/components/NextSteps";
 import { ShareToDesktop } from "@/components/ShareToDesktop";
 import { getAdConsent } from "@/lib/ad-consent";
+import { getUtm } from "@/lib/utm-client";
 import { newEventId, trackPixel } from "@/lib/meta-pixel";
 
 type Props = {
@@ -75,7 +76,7 @@ export function LeadForm({ slug, productName, trackName, trackCategory, trialDay
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ product: slug, name, phone, consent: true, website, eventId, adConsent }),
+        body: JSON.stringify({ product: slug, name, phone, consent: true, website, eventId, adConsent, utm: getUtm() ?? undefined }),
       });
       const data = (await res.json()) as LeadResponse;
       if (data.ok) {

@@ -9,6 +9,10 @@ export type NewLead = {
   kind: LeadKind;
   consentVersion: string;
   userAgent: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmContent?: string;
 };
 export interface LeadsRepo {
   insert(lead: NewLead): Promise<void>;
@@ -18,8 +22,10 @@ export interface LeadsRepo {
 export const pgLeadsRepo: LeadsRepo = {
   async insert(l) {
     await db().query(
-      "insert into public.download_leads (product, name, phone, kind, consent_version, user_agent) values ($1, $2, $3, $4, $5, $6)",
-      [l.product, l.name, l.phone, l.kind, l.consentVersion, l.userAgent],
+      `insert into public.download_leads (product, name, phone, kind, consent_version, user_agent, utm_source, utm_medium, utm_campaign, utm_content)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+      [l.product, l.name, l.phone, l.kind, l.consentVersion, l.userAgent,
+        l.utmSource ?? null, l.utmMedium ?? null, l.utmCampaign ?? null, l.utmContent ?? null],
     );
   },
   async existsRecent(product, phone, minutes) {

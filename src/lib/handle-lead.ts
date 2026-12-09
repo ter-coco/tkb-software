@@ -71,6 +71,9 @@ export async function handleLead(
     kind: gotTrial ? "download" : "notify",
     consentVersion: site.consentVersion,
     userAgent: userAgent.slice(0, 300),
+    ...(input.utm
+      ? { utmSource: input.utm.source, utmMedium: input.utm.medium, utmCampaign: input.utm.campaign, utmContent: input.utm.content }
+      : {}),
   };
   try {
     await deps.repo.insert(lead);
