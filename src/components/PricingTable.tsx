@@ -22,7 +22,7 @@ export function PricingTable({ pricing, buttonHref }: { pricing: Pricing; button
           {pricing.promoLabel}
         </p>
       ) : null}
-      <div className="mt-6 grid max-w-4xl gap-6 md:grid-cols-2">
+      <div className={"mt-6 grid gap-6 " + (pricing.plans.length >= 3 ? "max-w-6xl md:grid-cols-3" : "max-w-4xl md:grid-cols-2")}>
         {pricing.plans.map((p) => {
           const onPromo = promoOn && p.promo != null && p.promo < p.regular;
           const price = onPromo ? p.promo! : p.regular;
@@ -78,6 +78,23 @@ export function PricingTable({ pricing, buttonHref }: { pricing: Pricing; button
           );
         })}
       </div>
+      {pricing.alt ? (
+        <div className="mt-6 max-w-4xl rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <h3 className="font-bold text-slate-900">{pricing.alt.title}</h3>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {pricing.alt.rows.map((r) => (
+              <li key={r.name} className="flex items-baseline justify-between gap-3 rounded-lg bg-white px-4 py-3 ring-1 ring-slate-200">
+                <span className="text-slate-700">{r.name}</span>
+                <span>
+                  <span className="text-xl font-bold text-slate-900">{baht(r.price)}</span>{" "}
+                  <span className="text-sm text-slate-600">บาท / {r.unit}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-slate-600">{pricing.alt.detail}</p>
+        </div>
+      ) : null}
       <ul className="mt-6 grid max-w-4xl gap-1 text-sm text-slate-600">
         {pricing.notes.map((n) => (
           <li key={n}>• {n}</li>

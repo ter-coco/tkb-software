@@ -2,7 +2,9 @@ import type { Product } from "@/config/products";
 
 type Pkg = NonNullable<Product["packages"]>[number];
 
-/** สรุปแพ็กเกจ (ไม่แสดงราคา — ราคาดูในแอป) */
+const baht = (n: number) => n.toLocaleString("th-TH");
+
+/** สรุปแพ็กเกจพร้อมราคา (ราคาไม่ใส่ = ฟรี) */
 export function PackageTable({ packages }: { packages: Pkg[] }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
@@ -16,6 +18,9 @@ export function PackageTable({ packages }: { packages: Pkg[] }) {
               AI อ่านแบบ
             </th>
             <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
+              ราคา
+            </th>
+            <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">
               เด่น
             </th>
           </tr>
@@ -27,6 +32,29 @@ export function PackageTable({ packages }: { packages: Pkg[] }) {
                 {p.name}
               </th>
               <td className="px-4 py-3 whitespace-nowrap">{p.ai} หน้า/เดือน</td>
+              <td className="px-4 py-3 whitespace-nowrap">
+                {p.month == null && p.year == null ? (
+                  <span className="font-semibold text-emerald-700">ฟรี</span>
+                ) : (
+                  <>
+                    {p.month != null ? (
+                      <div>
+                        <span className="font-semibold text-slate-900">{baht(p.month)}</span> บาท/เดือน
+                      </div>
+                    ) : null}
+                    {p.year != null ? (
+                      <div>
+                        <span className="font-semibold text-slate-900">{baht(p.year)}</span> บาท/ปี
+                        {p.month != null && p.month * 12 > p.year ? (
+                          <span className="ml-1 text-xs font-semibold text-emerald-700">
+                            (ประหยัด {baht(p.month * 12 - p.year)})
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </>
+                )}
+              </td>
               <td className="px-4 py-3">{p.highlight}</td>
             </tr>
           ))}
