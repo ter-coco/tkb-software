@@ -15,6 +15,7 @@ import { LeadForm } from "@/components/LeadForm";
 import { ShareToDesktop } from "@/components/ShareToDesktop";
 import { PackageTable } from "@/components/PackageTable";
 import { TrackViewContent } from "@/components/TrackViewContent";
+import { PricingTable } from "@/components/PricingTable";
 
 export const dynamicParams = false;
 
@@ -155,6 +156,18 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <p className="mt-2 text-slate-600">คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
           <div className="mt-6">
             <Screenshots screenshots={product.screenshots} />
+          </div>
+        </section>
+      ) : null}
+
+      {product.pricing ? (
+        <section id="pricing" className={`${section} border-t border-slate-200`}>
+          <h2 className={h2}>ราคา {product.shortName}</h2>
+          <div className="mt-4">
+            <PricingTable
+              pricing={product.pricing}
+              buttonHref={product.lineSignupText ? site.lineChatUrl(`สนใจซื้อ ${product.shortName}`) : site.lineUrl}
+            />
           </div>
         </section>
       ) : null}
