@@ -31,9 +31,9 @@ export const site = {
   // TODO(ก่อนเปิดจริง): ระยะเวลาเก็บข้อมูล (ตั้งไว้ให้ KAWIN ยืนยัน)
   retentionText: "2 ปีนับจากวันที่กรอกข้อมูล หลังจากนั้นจะลบข้อมูลออก",
   // TODO(ก่อนเปิดจริง): เปลี่ยนเลขเวอร์ชันทุกครั้งที่แก้ consentText
-  consentVersion: "2026-12-09",
+  consentVersion: "2026-12-10",
   /** วันที่ปรับปรุงหน้านโยบายความเป็นส่วนตัวล่าสุด (แก้ทุกครั้งที่แก้เนื้อหา /privacy) */
-  policyUpdated: "9 ธันวาคม 2569",
+  policyUpdated: "10 ธันวาคม 2569",
   /** ฉบับข้อกำหนด TKB Engineering (/terms) — ต้องตรงกับ TERMS_VERSION ใน tkb-engineering/shared/terms.js
    *  เปลี่ยนเมื่อแก้เนื้อหา /terms: ผู้ใช้ที่เข้าสู่ระบบอยู่จะถูกขอให้ยอมรับใหม่ */
   termsVersion: "2026-12-19",
