@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Sparkles } from "lucide-react";
-import type { Pricing } from "@/config/products";
+import type { PriceMatrix, Pricing } from "@/config/products";
 
 const baht = (n: number) => n.toLocaleString("th-TH");
 
@@ -22,6 +22,18 @@ export function PricingTable({ pricing, buttonHref }: { pricing: Pricing; button
           {pricing.promoLabel}
         </p>
       ) : null}
+      {(pricing.matrices ?? []).map((m) => (
+        <Matrix key={m.title} m={m} promoOn={promoOn} />
+      ))}
+      {pricing.matrices?.length ? (
+        <a
+          href={buttonHref}
+          className="mt-6 inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        >
+          สั่งซื้อ / สอบถามทาง LINE
+        </a>
+      ) : null}
+      {pricing.plans.length ? (
       <div className={"mt-6 grid gap-6 " + (pricing.plans.length >= 3 ? "max-w-6xl md:grid-cols-3" : "max-w-4xl md:grid-cols-2")}>
         {pricing.plans.map((p) => {
           const onPromo = promoOn && p.promo != null && p.promo < p.regular;
@@ -78,6 +90,7 @@ export function PricingTable({ pricing, buttonHref }: { pricing: Pricing; button
           );
         })}
       </div>
+      ) : null}
       {pricing.alt ? (
         <div className="mt-6 max-w-4xl rounded-2xl border border-slate-200 bg-slate-50 p-5">
           <h3 className="font-bold text-slate-900">{pricing.alt.title}</h3>
@@ -100,6 +113,58 @@ export function PricingTable({ pricing, buttonHref }: { pricing: Pricing; button
           <li key={n}>• {n}</li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** ตารางราคาตามขนาด: แถว = แพ็กเกจ/โมดูล · คอลัมน์ = ขนาดบริษัท */
+function Matrix({ m, promoOn }: { m: PriceMatrix; promoOn: boolean }) {
+  return (
+    <div className="mt-6 max-w-5xl">
+      <h3 className="text-lg font-bold text-slate-900">{m.title}</h3>
+      {m.detail ? <p className="mt-1 text-sm text-slate-600">{m.detail}</p> : null}
+      <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <table className="w-full min-w-[36rem] text-left text-sm">
+          <thead className="bg-slate-50 text-slate-700">
+            <tr>
+              <th scope="col" className="px-4 py-3 font-semibold">
+                {m.unit}
+              </th>
+              {m.columns.map((c) => (
+                <th key={c} scope="col" className="px-4 py-3 text-right font-semibold whitespace-nowrap">
+                  {c}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-200 text-slate-700">
+            {m.rows.map((r) => (
+              <tr key={r.name} className={r.highlight ? "bg-blue-50/60" : undefined}>
+                <th scope="row" className="px-4 py-3 align-top font-normal">
+                  <span className="font-semibold text-slate-900">{r.name}</span>
+                  {r.highlight ? (
+                    <span className="ml-2 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-bold text-white">คุ้มที่สุด</span>
+                  ) : null}
+                  {r.detail ? <span className="mt-0.5 block text-xs text-slate-500">{r.detail}</span> : null}
+                </th>
+                {r.regular.map((reg, i) => {
+                  const promo = promoOn && r.promo?.[i] != null && r.promo[i] < reg ? r.promo[i] : null;
+                  const was = promo != null ? reg : r.separate?.[i];
+                  return (
+                    <td key={i} className="px-4 py-3 text-right align-top whitespace-nowrap">
+                      {was != null ? <span className="block text-xs text-slate-500 line-through">{baht(was)}</span> : null}
+                      <span className="text-base font-bold text-slate-900">{baht(promo ?? reg)}</span>
+                      {promo != null && r.separate?.[i] != null ? (
+                        <span className="block text-xs text-slate-500">แยกซื้อ {baht(r.separate[i])}</span>
+                      ) : null}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
