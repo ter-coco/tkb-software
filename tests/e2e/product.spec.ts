@@ -27,12 +27,12 @@ test("หน้า POS มีครบทุกส่วน", async ({ page }) =
 
 test("หน้า FaceScan: ระบบคลาวด์ สมัครทดลองใช้ ไม่มีขั้นตอน Windows", async ({ page }) => {
   await page.goto("/programs/facescan");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ระบบสแกนหน้าลงเวลาพนักงาน");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("ระบบสแกนหน้าลงเวลาพนักงานและระบบบริหารจัดการงานฝ่ายบุคคล");
   await expect(page.locator("#features li")).toHaveCount(10);
   await expect(page.locator("#screenshots")).toHaveCount(0); // ยังไม่มีภาพ → ซ่อน
   await expect(page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).first()).toHaveAttribute(
     "href",
-    "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร TKB FaceScan"),
+    "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร HR"),
   );
   await expect(page.getByRole("link", { name: "ไม่ใช้ LINE? กรอกฟอร์ม" })).toHaveAttribute("href", "#download");
   await expect(page.locator("#download h2")).toHaveText("สมัครทดลองใช้ฟรี 15 วัน");
@@ -110,7 +110,7 @@ test("หน้า TKB Engineering: ข้อความสมัครตร�
 });
 
 test("หน้าโปรแกรม: ภาพหน้าจออยู่ข้างแบนเนอร์ด้านบน", async ({ page }) => {
-  for (const [slug, name] of [["pos", "TKB POS"], ["facescan", "TKB FaceScan"], ["hotel", "TKB Hotel"], ["engineering", "TKB Engineering"]]) {
+  for (const [slug, name] of [["pos", "TKB POS"], ["facescan", "TKB FaceScan and HR System"], ["hotel", "TKB Hotel"], ["engineering", "TKB Engineering"]]) {
     await page.goto(`/programs/${slug}`);
     const img = page.locator("#program-hero").getByRole("img", { name: new RegExp(`^หน้าจอ ${name}`) });
     await expect(img).toBeVisible();

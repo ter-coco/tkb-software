@@ -16,7 +16,7 @@ test("โปรแกรมตอนเปิดเว็บ", () => {
   ]);
   expect(getProduct("pos")?.fullName).toBe("โปรแกรมร้านค้าปลีก-ขายส่งครบวงจร");
   expect(getProduct("pos")?.trialDays).toBe(15);
-  expect(getProduct("facescan")?.fullName).toBe("ระบบสแกนหน้าลงเวลาพนักงาน");
+  expect(getProduct("facescan")?.fullName).toBe("ระบบสแกนหน้าลงเวลาพนักงานและระบบบริหารจัดการงานฝ่ายบุคคล");
   expect(getProduct("facescan")?.delivery).toBe("cloud");
   expect(getProduct("hotel")?.delivery).toBe("cloud");
   expect(getProduct("hotel")?.signupUrl).toBe("https://hotel.tkbcon.com/#trial");
@@ -39,7 +39,8 @@ test("ป้ายบนการ์ด", () => {
 test("ทุกโปรแกรมที่เปิดใช้มีสีประจำโปรแกรมและข้อความสมัคร LINE", () => {
   for (const p of availableProducts()) {
     expect(p.accent).toMatch(/^#[0-9a-f]{6}$/i);
-    expect(p.lineSignupText).toMatch(/^สมัคร TKB /);
+    // FaceScan ใช้คำสั้น "สมัคร HR" (ต้องตรงกับ tkb-console src/lib/signup/copy.ts)
+    expect(p.lineSignupText).toMatch(p.slug === "facescan" ? /^สมัคร HR$/ : /^สมัคร TKB /);
   }
 });
 test("ตารางแพ็กเกจ Engineering 5 แพ็กเกจ ไม่มีราคา", () => {

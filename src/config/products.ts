@@ -191,11 +191,11 @@ export const products: Product[] = [
   {
     // ที่มา: C:\dev\tkb-facescan (README, PLAN.md, src/modules/hr) · ระบบจริงอยู่ที่ facescan.tkbcon.com
     slug: "facescan",
-    lineSignupText: "สมัคร TKB FaceScan",
+    lineSignupText: "สมัคร HR",
     signupUrl: "https://facescan.tkbcon.com/signup",
     code: "tkb-facescan",
-    fullName: "ระบบสแกนหน้าลงเวลาพนักงาน",
-    shortName: "TKB FaceScan",
+    fullName: "ระบบสแกนหน้าลงเวลาพนักงานและระบบบริหารจัดการงานฝ่ายบุคคล",
+    shortName: "TKB FaceScan and HR System",
     tagline:
       "สแกนหน้าเข้า-ออกงานผ่านแท็บเล็ต คำนวณชั่วโมงทำงาน OT และมาสาย เพิ่มโมดูลเงินเดือน วันลา และเอกสารแรงงานต่างด้าวได้ ใช้งานบนคลาวด์ ไม่ต้องติดตั้ง",
     status: "available",
@@ -203,7 +203,7 @@ export const products: Product[] = [
     delivery: "cloud",
     badge: TRIAL_BADGE_15,
     accent: "#0d9488",
-    heroImage: { src: "/screenshots/facescan/hero.png", alt: "หน้าจอ TKB FaceScan: หน้าเข้าสู่ระบบพร้อมบันทึกเวลาล่าสุด", width: 1366, height: 800 },
+    heroImage: { src: "/screenshots/facescan/hero.png", alt: "หน้าจอ TKB FaceScan and HR System: หน้าเข้าสู่ระบบพร้อมบันทึกเวลาล่าสุด", width: 1366, height: 800 },
     features: [
       { title: "สแกนหน้าเข้า-ออกงานอัตโนมัติ", detail: "ตั้งแท็บเล็ตหรือมือถือเป็นจุดสแกน พนักงานแค่หันหน้าเข้ากล้อง ระบบจำหน้าและบันทึกเวลาให้ ไม่ต้องแตะจอหรือใช้บัตร" },
       { title: "หลายสาขา จำกัดรัศมี GPS", detail: "ตั้งได้หลายสาขา/จุดสแกน พร้อมกำหนดรัศมี GPS ของแต่ละที่ กันการสแกนนอกสถานที่" },

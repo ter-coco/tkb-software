@@ -16,7 +16,7 @@ const plexThai = IBM_Plex_Sans_Thai({
 });
 
 const description =
-  "โปรแกรมสำหรับเจ้าของกิจการ ร้านค้า POS สแกนหน้าลงเวลา และอีกมากมาย ใช้งานได้จริง ทดลองใช้ฟรี";
+  "โปรแกรมสำหรับเจ้าของกิจการ ร้านค้า POS สแกนหน้าลงเวลาและงานฝ่ายบุคคล และอีกมากมาย ใช้งานได้จริง ทดลองใช้ฟรี";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),

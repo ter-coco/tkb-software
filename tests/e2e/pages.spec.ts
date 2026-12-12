@@ -75,7 +75,7 @@ test("นโยบายความเป็นส่วนตัว: สมั
 test("นโยบายความเป็นส่วนตัว: สมัครทดลองใช้ TKB POS / FaceScan / Hotel ทาง LINE", async ({ page }) => {
   await page.goto("/privacy");
   const main = page.locator("main");
-  for (const t of ["ข้อมูลการสมัครทดลองใช้ TKB POS, TKB FaceScan และ TKB Hotel ทาง LINE", "ชื่อ-นามสกุล เบอร์โทร อีเมล (ถ้าท่านให้) โปรแกรมที่สมัคร", "แจ้งเมื่อโปรแกรมมีรุ่นใหม่", "ก่อนเข้าทำสัญญา (มาตรา 24(3))", "ลิงก์ทดลองใช้ผ่านเว็บไซต์หรือ LINE"])
+  for (const t of ["ข้อมูลการสมัครทดลองใช้ TKB POS, TKB FaceScan and HR System และ TKB Hotel ทาง LINE", "ชื่อ-นามสกุล เบอร์โทร อีเมล (ถ้าท่านให้) โปรแกรมที่สมัคร", "แจ้งเมื่อโปรแกรมมีรุ่นใหม่", "ก่อนเข้าทำสัญญา (มาตรา 24(3))", "ลิงก์ทดลองใช้ผ่านเว็บไซต์หรือ LINE"])
     await expect(main).toContainText(t);
 });
 

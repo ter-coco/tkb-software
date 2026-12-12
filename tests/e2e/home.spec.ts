@@ -22,7 +22,7 @@ test("สไลด์เลื่อนเองทุก 5 วินาที",
   await page.goto("/");
   await expect(visibleSlide(page)).toContainText("TKB POS");
   await page.mouse.move(0, 0); // เมาส์ไม่อยู่บนสไลด์
-  await expect(visibleSlide(page)).toContainText("TKB FaceScan", { timeout: 7000 });
+  await expect(visibleSlide(page)).toContainText("TKB FaceScan and HR System", { timeout: 7000 });
 });
 
 test("ตั้งค่าลดการเคลื่อนไหว: ไม่เลื่อนเอง แต่กดเปลี่ยนได้", async ({ page }) => {
@@ -30,8 +30,8 @@ test("ตั้งค่าลดการเคลื่อนไหว: ไม
   await page.goto("/");
   await page.waitForTimeout(6000);
   await expect(visibleSlide(page)).toContainText("TKB POS");
-  await page.getByRole("button", { name: "ไปที่สไลด์ TKB FaceScan" }).click();
-  await expect(visibleSlide(page)).toContainText("TKB FaceScan");
+  await page.getByRole("button", { name: "ไปที่สไลด์ TKB FaceScan and HR System" }).click();
+  await expect(visibleSlide(page)).toContainText("TKB FaceScan and HR System");
 });
 
 test("การ์ดทุกโปรแกรม พร้อมป้ายและปุ่มสมัคร", async ({ page }) => {
@@ -40,7 +40,7 @@ test("การ์ดทุกโปรแกรม พร้อมป้าย�
   await expect(cards).toHaveCount(4);
   const expected = [
     ["TKB POS", "pos", "สมัคร TKB POS"],
-    ["TKB FaceScan", "facescan", "สมัคร TKB FaceScan"],
+    ["TKB FaceScan and HR System", "facescan", "สมัคร HR"],
     ["TKB Hotel", "hotel", "สมัคร TKB Hotel"],
     ["TKB Engineering", "engineering", "สมัคร TKB Engineering"],
   ] as const;
