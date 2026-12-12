@@ -81,6 +81,9 @@ test("FaceScan: 4 กลุ่ม โมดูลเสริม 3 กลุ่�
   expect(p.highlights).toEqual(["ทดลองฟรี 15 วัน", "ไม่ต้องติดตั้ง ไม่ต้องซื้อเครื่องสแกน", "รายงานไทย-พม่า", "ซ่อนค่าจ้างจากคนที่ไม่มีสิทธิ์"]);
   const pay = p.featureGroups![1].items.map((i) => i.title + i.detail).join(" ");
   for (const w of ["เงินเพิ่ม", "เงินหัก", "ประกันสังคม", "กองทุน", "สุทธิ"]) expect(pay).toContain(w);
+  // ตัวอย่างต้องตรงกับในโปรแกรม (เบิกล่วงหน้า) — ไม่มีระบบเงินกู้/ผ่อนชำระ
+  expect(pay).toContain("เบิกล่วงหน้า");
+  expect(pay).not.toContain("เงินยืม");
 });
 test("โปรแกรมอื่นไม่มีข้อมูลส่วนใหม่", () => {
   for (const s of ["pos", "hotel", "engineering"]) {

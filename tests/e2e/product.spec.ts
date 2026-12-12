@@ -108,6 +108,12 @@ test("หน้า TKB Engineering: ไม่มีฟอร์มบนเว�
   await expect(page.locator("main")).not.toContainText("หรือกรอกฟอร์มนี้");
 });
 
+test("หน้า FaceScan ไม่ล้นจอที่ 360 px (ป้ายจุดเด่น การ์ดกลุ่ม การ์ดเหตุผล)", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/programs/facescan");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
 test("หน้า TKB Engineering ไม่ล้นจอที่ 360 px", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/programs/engineering");
