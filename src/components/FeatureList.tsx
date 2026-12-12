@@ -1,6 +1,15 @@
 import Link from "next/link";
 import {
+  BadgeCheck,
   BarChart3,
+  Building2,
+  Calculator,
+  ChartGantt,
+  ClipboardList,
+  FileScan,
+  HardHat,
+  Layers,
+  Workflow,
   CalendarDays,
   CheckCircle2,
   ClipboardCheck,
@@ -52,6 +61,15 @@ export const ICONS: Record<FeatureIcon, LucideIcon> = {
   "file-spreadsheet": FileSpreadsheet,
   smartphone: Smartphone,
   lock: Lock,
+  layers: Layers,
+  "building-2": Building2,
+  "hard-hat": HardHat,
+  "chart-gantt": ChartGantt,
+  "clipboard-list": ClipboardList,
+  calculator: Calculator,
+  "file-scan": FileScan,
+  workflow: Workflow,
+  "badge-check": BadgeCheck,
 };
 
 // สีพื้นไอคอนเดียวกับกลุ่มเมนูในโปรแกรม (brand = ส้มของ TKB POS)
