@@ -232,7 +232,7 @@ export const products: Product[] = [
     delivery: "cloud",
     badge: TRIAL_BADGE_15,
     accent: "#0d9488",
-    heroImage: { src: "/screenshots/facescan/hero.png", alt: "หน้าจอ TKB FaceScan and HR System: หน้าเข้าสู่ระบบพร้อมบันทึกเวลาล่าสุด", width: 1366, height: 800 },
+    heroImage: { src: "/screenshots/facescan/hero.png", alt: "หน้าจอ TKB FaceScan and HR System: หน้าเข้าสู่ระบบพร้อมความสามารถหลักและปุ่มสมัครทาง LINE", width: 1366, height: 800 },
     features: [
       { title: "สแกนหน้าเข้า-ออกงานอัตโนมัติ", detail: "ตั้งแท็บเล็ตหรือมือถือเป็นจุดสแกน พนักงานแค่หันหน้าเข้ากล้อง ระบบจำหน้าและบันทึกเวลาให้ ไม่ต้องแตะจอหรือใช้บัตร" },
       { title: "หลายสาขา จำกัดรัศมี GPS", detail: "ตั้งได้หลายสาขา/จุดสแกน พร้อมกำหนดรัศมี GPS ของแต่ละที่ กันการสแกนนอกสถานที่" },
