@@ -22,7 +22,13 @@ test("หน้า POS มีครบทุกส่วน", async ({ page }) =
   await expect(page.locator("#download")).toContainText("หรือกรอกฟอร์มนี้ (ไม่ใช้ LINE)");
   await expect(page.locator("#download").getByRole("button", { name: "ดาวน์โหลดฟรี ทดลองใช้ 15 วัน" })).toBeVisible();
   await expect(page.locator("#download form")).toHaveCount(1);
-  await expect(page.locator("#screenshots a[target='_blank']")).toHaveCount(2);
+  await expect(page.locator("#screenshots a[target='_blank']")).toHaveCount(6);
+  await expect(page.locator("#screenshots h2")).toHaveText("หน้าจออื่น ๆ ในโปรแกรม");
+  await expect(page.locator("#spotlights h2")).toHaveText("ดูการทำงานจริงของ TKB POS");
+  await expect(page.locator("#spotlights [data-spotlight]")).toHaveCount(6);
+  // ทุกภาพในส่วนนี้โหลดได้จริง
+  for (const src of await page.locator("#spotlights a[target='_blank'], #screenshots a[target='_blank']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!)))
+    expect((await page.request.get(src)).status(), src).toBe(200);
 });
 
 test("หน้า FaceScan: ระบบคลาวด์ สมัครทดลองใช้ ไม่มีขั้นตอน Windows", async ({ page }) => {

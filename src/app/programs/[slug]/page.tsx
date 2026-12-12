@@ -189,7 +189,8 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
 
       {product.spotlights ? (
         <section id="spotlights" className={`${section} border-t border-slate-200`}>
-          <h2 className={h2}>มีอะไรใหม่ใน {product.shortName}</h2>
+          <h2 className={h2}>{product.spotlightsTitle ?? `มีอะไรใหม่ใน ${product.shortName}`}</h2>
+          {product.spotlightsIntro ? <p className="mt-2 text-slate-600">{product.spotlightsIntro}</p> : null}
           <div className="mt-8">
             <Spotlights items={product.spotlights} accent={product.accent} appName={product.shortName} />
           </div>
@@ -198,7 +199,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
 
       {product.screenshots.length > 0 ? (
         <section id="screenshots" className={`${section} border-t border-slate-200`}>
-          <h2 className={h2}>หน้าตาโปรแกรม</h2>
+          <h2 className={h2}>{product.screenshotsTitle ?? "หน้าตาโปรแกรม"}</h2>
           <p className="mt-2 text-slate-600">คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
           <div className="mt-6">
             <Screenshots screenshots={product.screenshots} />

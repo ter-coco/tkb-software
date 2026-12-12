@@ -107,6 +107,19 @@ test("Engineering: 5 กลุ่มพร้อมป้ายแพ็กเ�
   // ต้องตรงกับแพ็กเกจจริง: schedule + ms อยู่ใน MAX/Ultra
   expect(p.packages!.find((x) => x.name === "MAX")!.highlight).toMatch(/แผนงานก่อสร้าง.*Method Statement/);
 });
+test("POS: ฟีเจอร์เด่นพร้อมภาพจริง 6 ส่วน + ภาพหน้าจออื่น 6 ภาพ", () => {
+  const p = getProduct("pos")!;
+  expect(p.spotlights).toHaveLength(6);
+  expect(p.spotlightsTitle).toBe("ดูการทำงานจริงของ TKB POS");
+  expect(p.screenshots).toHaveLength(6);
+  for (const s of [...p.spotlights!.map((x) => x.image), ...p.screenshots]) {
+    expect(s.src).toMatch(/^\/screenshots\/pos\//);
+    expect(s.alt.length).toBeGreaterThan(5);
+  }
+  // ภาพไม่ซ้ำกันระหว่างสองส่วน
+  const srcs = [...p.spotlights!.map((x) => x.image.src), ...p.screenshots.map((x) => x.src)];
+  expect(new Set(srcs).size).toBe(srcs.length);
+});
 test("โปรแกรมอื่นไม่มีข้อมูลส่วนใหม่", () => {
   for (const s of ["pos", "hotel"]) {
     const p = getProduct(s)!;
