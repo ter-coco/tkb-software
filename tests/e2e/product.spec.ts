@@ -14,7 +14,7 @@ test("หน้า POS มีครบทุกส่วน", async ({ page }) =
   await expect(page.getByRole("link", { name: /LINE/ }).first()).toBeVisible();
   // installers.ts มีตัวติดตั้ง POS แล้ว → ปุ่มหัวหน้าเป็นโหมดดาวน์โหลด
   // ปุ่มหลัก = สมัครทาง LINE (เปิดแชตพร้อมข้อความ) · ฟอร์มเป็นทางสำรอง
-  const lineUrl = "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร TKB POS");
+  const lineUrl = "https://line.me/R/oaMessage/%40tkbcon/?" + encodeURIComponent("สมัคร TKB POS");
   const lineBtns = page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" });
   await expect(lineBtns).toHaveCount(2); // หัวหน้า + กล่องใน #download
   await expect(lineBtns.first()).toHaveAttribute("href", lineUrl);
@@ -36,7 +36,7 @@ test("หน้า FaceScan: ระบบคลาวด์ สมัครท�
   await expect(page.locator("#screenshots")).toHaveCount(0); // ยังไม่มีภาพ → ซ่อน
   await expect(page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).first()).toHaveAttribute(
     "href",
-    "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร HR"),
+    "https://line.me/R/oaMessage/%40tkbcon/?" + encodeURIComponent("สมัคร HR"),
   );
   await expect(page.getByRole("link", { name: "ไม่ใช้ LINE? กรอกฟอร์ม" })).toHaveAttribute("href", "#download");
   await expect(page.locator("#download h2")).toHaveText("สมัครทดลองใช้ฟรี 15 วัน");
@@ -98,7 +98,7 @@ test("TKB Hotel เปิดหน้ารายละเอียดแบบ�
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ระบบบริหารจัดการโรงแรมทั้งระบบ PMS Channel Manager");
 });
 
-const engLine = "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent("สมัคร TKB Engineering");
+const engLine = "https://line.me/R/oaMessage/%40tkbcon/?" + encodeURIComponent("สมัคร TKB Engineering");
 
 test("หน้า TKB Engineering: สมัครทาง LINE เปิดแอป และสรุปแพ็กเกจ", async ({ page }) => {
   expect((await page.goto("/programs/engineering"))?.status()).toBe(200);

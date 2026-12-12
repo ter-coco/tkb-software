@@ -30,10 +30,10 @@ test("แสดง error รายช่องจากเซิร์ฟเว�
   await page.getByRole("button", { name: /ดาวน์โหลดฟรี|ลงชื่อรับแจ้ง/ }).click();
   await expect(page.getByText("กรุณากรอกเบอร์มือถือ 10 หลัก เช่น 081-234-5678")).toBeVisible();
   await page.unroute("/api/leads");
-  await page.route("/api/leads", r => r.fulfill({ status: 500, json: { ok: false, message: "ระบบบันทึกขัดข้อง กรุณาลองใหม่อีกครั้ง หรือแอด LINE @793lptfr เพื่อรับลิงก์" } }));
+  await page.route("/api/leads", r => r.fulfill({ status: 500, json: { ok: false, message: "ระบบบันทึกขัดข้อง กรุณาลองใหม่อีกครั้ง หรือแอด LINE @tkbcon เพื่อรับลิงก์" } }));
   await page.getByRole("button", { name: /ดาวน์โหลดฟรี|ลงชื่อรับแจ้ง/ }).click();
   // Next.js มี route announcer (role=alert ว่าง) อยู่แล้ว จึงต้องกรองเอาเฉพาะข้อความของฟอร์ม
-  await expect(page.getByRole("alert").filter({ hasText: "@793lptfr" })).toBeVisible();
+  await expect(page.getByRole("alert").filter({ hasText: "@tkbcon" })).toBeVisible();
 });
 test("ไม่ติ๊กยินยอม: ไม่ส่ง", async ({ page }) => {
   let calls = 0; await page.route("/api/leads", r => { calls++; return r.fulfill({ json: ok }); });

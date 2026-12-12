@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const lineUrl = (t: string) => "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent(t);
+const lineUrl = (t: string) => "https://line.me/R/oaMessage/%40tkbcon/?" + encodeURIComponent(t);
 
 // คอมพิวเตอร์: line.me/R/oaMessage เด้งไปหน้าแรก line.me → ต้องเปิดกล่อง QR แทน
 test("คอมพิวเตอร์: ปุ่มสมัครทาง LINE เปิดกล่อง QR ไม่ออกจากหน้า", async ({ page, isMobile }) => {
@@ -13,7 +13,7 @@ test("คอมพิวเตอร์: ปุ่มสมัครทาง LI
   await expect(dlg).toBeVisible();
   await expect(dlg.getByRole("img", { name: /QR code เปิดแชต LINE พร้อมข้อความ สมัคร TKB POS/ }).locator("svg")).toBeVisible();
   await expect(dlg).toContainText("แล้วพิมพ์ สมัคร TKB POS");
-  await expect(dlg).toContainText("@793lptfr");
+  await expect(dlg).toContainText("@tkbcon");
   await expect(page).toHaveURL(/\/programs\/pos$/);
   expect(page.context().pages()).toHaveLength(1); // ไม่เปิดแท็บ line.me
   await dlg.getByRole("button", { name: "ปิด" }).click();

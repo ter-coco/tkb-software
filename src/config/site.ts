@@ -1,19 +1,19 @@
 import { resolveSiteUrl } from "./site-url";
 
-const lineId = "@793lptfr";
-/** LINE OA บัญชีเดียวกัน: @tkbcon = Premium ID (จำง่าย) · @793lptfr = Basic ID (ไม่หมดอายุ ใช้ทำลิงก์) */
-const linePremiumId = "@tkbcon";
-const lineIds = `${linePremiumId} หรือ ${lineId}`;
+/** LINE OA ของ TKB ใช้ Premium ID @tkbcon ทุกที่ (Basic ID เดิม @793lptfr คือบัญชีเดียวกัน — ถ้าวันหนึ่งไม่ต่อ Premium ID ต้องกลับมาใช้ Basic ID ที่นี่) */
+const lineId = "@tkbcon";
+const linePremiumId = lineId;
+const lineIds = lineId;
 
 export const site = {
   name: "TKB Software",
   lineId,
   linePremiumId,
-  /** ข้อความแสดง LINE ID ทั้งสองแบบ ใช้ในประโยค */
+  /** ข้อความแสดง LINE ID ใช้ในประโยค */
   lineIds,
-  lineUrl: "https://line.me/R/ti/p/%40793lptfr",
+  lineUrl: "https://line.me/R/ti/p/%40tkbcon",
   /** เปิดแชต LINE OA พร้อมพิมพ์ข้อความให้ (บอทใน tkb-console รับคำว่า "สมัคร …") */
-  lineChatUrl: (text: string) => `https://line.me/R/oaMessage/%40793lptfr/?${encodeURIComponent(text)}`,
+  lineChatUrl: (text: string) => `https://line.me/R/oaMessage/%40tkbcon/?${encodeURIComponent(text)}`,
   phone: "085-977-4474",
   phoneHref: "tel:0859774474",
   // TODO(ก่อนเปิดจริง): ยืนยันชื่อนิติบุคคล

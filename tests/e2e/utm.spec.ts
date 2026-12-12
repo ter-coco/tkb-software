@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const lineUrl = (t: string) => "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent(t);
+const lineUrl = (t: string) => "https://line.me/R/oaMessage/%40tkbcon/?" + encodeURIComponent(t);
 const AD = "/programs/pos?utm_source=facebook&utm_medium=paid&utm_campaign=pos-trial-2612&utm_content=pos-shot1";
 
 test("มาจากแอด: ปุ่ม LINE ต่อท้าย #แคมเปญ ทุกหน้า และฟอร์มส่ง UTM", async ({ page }) => {

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-const lineUrl = (t: string) => "https://line.me/R/oaMessage/%40793lptfr/?" + encodeURIComponent(t);
+const lineUrl = (t: string) => "https://line.me/R/oaMessage/%40tkbcon/?" + encodeURIComponent(t);
 const visibleSlide = (page: Page) => page.locator('[data-testid="hero-slide"][aria-hidden="false"]');
 
 test("hero: แบรนด์ ปุ่มสมัคร LINE และสไลด์ 4 โปรแกรม", async ({ page }) => {

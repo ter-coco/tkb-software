@@ -20,7 +20,7 @@ Playwright รันเซิร์ฟเวอร์ทดสอบบนพอ
 | ตัวแปร | ความหมาย |
 | --- | --- |
 | `DATABASE_URL` | Postgres ของ Supabase โปรเจกต์ TKB-License (ค่าเดียวกับ tkb-license) |
-| `LINE_CHANNEL_ACCESS_TOKEN` | Channel access token (long-lived) ของ LINE OA `@793lptfr` |
+| `LINE_CHANNEL_ACCESS_TOKEN` | Channel access token (long-lived) ของ LINE OA `@tkbcon` |
 | `LINE_NOTIFY_TO` | userId ของ KAWIN ที่จะรับแจ้งเตือน |
 | `NEXT_PUBLIC_SITE_URL` | URL ของเว็บ (ใช้ Vercel URL จนกว่าจะมีโดเมน) |
 
@@ -59,7 +59,7 @@ Playwright รันเซิร์ฟเวอร์ทดสอบบนพอ
 ## ขั้นตอนเปิดเว็บจริง (เจ้าของทำเอง เป็นการเผยแพร่สู่สาธารณะ)
 
 - [ ] 1. รัน `sql/download_leads.sql` ใน Supabase โปรเจกต์ **TKB-License**
-- [ ] 2. LINE Developers: ใช้ Messaging API channel ของ LINE OA `@793lptfr` → ออก Channel access token (long-lived) และหา userId ของ KAWIN (Basic settings → Your user ID)
+- [ ] 2. LINE Developers: ใช้ Messaging API channel ของ LINE OA `@tkbcon` → ออก Channel access token (long-lived) และหา userId ของ KAWIN (Basic settings → Your user ID)
 - [ ] 3. สร้าง repo สาธารณะ `tkb-software-releases` → Release tag `tkb-retail-v1.0.0` → แนบ `TKB-Retail-Setup-1.0.0.exe`
 - [ ] 4. แก้ `src/config/installers.ts` แล้ว commit:
   ```ts
