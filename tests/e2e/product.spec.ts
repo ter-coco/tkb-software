@@ -46,11 +46,27 @@ test("หน้า FaceScan: ระบบคลาวด์ สมัครท�
   await expect(page.locator("main")).not.toContainText("Windows");
 });
 
-test("หน้า Hotel/Engineering ไม่มีส่วนจุดเด่นและเหตุผล", async ({ page }) => {
-  for (const slug of ["hotel", "engineering"]) {
-    await page.goto(`/programs/${slug}`);
-    await expect(page.locator("#highlights, #reasons, [data-feature-group]")).toHaveCount(0);
-  }
+test("หน้า Hotel ไม่มีส่วนจุดเด่นและเหตุผล", async ({ page }) => {
+  await page.goto("/programs/hotel");
+  await expect(page.locator("#highlights, #reasons, [data-feature-group], #spotlights, #flow")).toHaveCount(0);
+});
+
+test("หน้า TKB Engineering: กลุ่มความสามารถ ลำดับงาน และฟีเจอร์ใหม่", async ({ page }) => {
+  await page.goto("/programs/engineering");
+  await expect(page.locator("#highlights li")).toHaveCount(5);
+  await expect(page.locator("[data-feature-group]")).toHaveCount(5);
+  await expect(page.locator("[data-addon]")).toHaveCount(0);
+  await expect(page.locator("[data-feature-group='บริหารงานก่อสร้าง'] [data-new]")).toHaveText("ใหม่");
+  await expect(page.locator("[data-feature-group='บริหารงานก่อสร้าง'] [data-badge]")).toHaveText("แพ็กเกจ MAX ขึ้นไป");
+  await expect(page.locator("#flow li")).toHaveCount(5);
+  await expect(page.locator("#features")).not.toContainText("เริ่มจากระบบลงเวลา");
+  const sp = page.locator("#spotlights");
+  await expect(sp.locator("h2")).toHaveText("มีอะไรใหม่ใน TKB Engineering");
+  await expect(sp.locator("[data-spotlight]")).toHaveCount(2);
+  await expect(sp.locator("img")).toHaveCount(2);
+  await expect(page.locator("#reasons-section h2")).toHaveText("ทำไมวิศวกรเลือก TKB Engineering");
+  await expect(page.locator("#screenshots img")).toHaveCount(3);
+  await expect(page.locator("#packages")).toContainText("Method Statement");
 });
 
 test("FaceScan: ส่งฟอร์มแล้วได้ปุ่มไปหน้าสมัคร", async ({ page }) => {

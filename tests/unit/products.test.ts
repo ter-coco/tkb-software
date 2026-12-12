@@ -85,8 +85,30 @@ test("FaceScan: 4 กลุ่ม โมดูลเสริม 3 กลุ่�
   expect(pay).toContain("เบิกล่วงหน้า");
   expect(pay).not.toContain("เงินยืม");
 });
+test("Engineering: 5 กลุ่มพร้อมป้ายแพ็กเกจ กลุ่มใหม่บริหารงานก่อสร้าง ลำดับงาน และส่วนแนะนำ 2 ฟีเจอร์ใหม่", () => {
+  const p = getProduct("engineering")!;
+  expect(p.featureGroups!.map((g) => [g.title, g.badge, !!g.isNew])).toEqual([
+    ["เสาเข็มและฐานราก", "เริ่มที่แพ็กเกจฟรี", false],
+    ["โครงสร้างคอนกรีต", "เริ่มที่แพ็กเกจฟรี", false],
+    ["อ่านแบบ เหล็ก และปริมาณงาน", "BASIC / PRO", false],
+    ["งานชั่วคราวและโครงสร้างเหล็ก", "PRO / MAX", false],
+    ["บริหารงานก่อสร้าง", "แพ็กเกจ MAX ขึ้นไป", true],
+  ]);
+  expect(p.featureGroups!.every((g) => !g.addon)).toBe(true);
+  expect(p.flow).toEqual(["อ่านแบบ DXF / PDF", "ตารางดัดเหล็ก BBS", "ถอดปริมาณ BOQ", "แผนงานก่อสร้าง", "Method Statement"]);
+  expect(p.spotlights!.map((s) => s.title)).toEqual(["แผนงานก่อสร้าง Gantt · S-curve · งวดงาน", "Method Statement พร้อม ITP และ JSA"]);
+  for (const s of p.spotlights!) {
+    expect(s.kicker).toBe("ใหม่ · แพ็กเกจ MAX ขึ้นไป");
+    expect(s.points.length).toBeGreaterThanOrEqual(4);
+    expect(s.image.src).toMatch(/^\/screenshots\/engineering\//);
+  }
+  expect(p.reasons).toHaveLength(3);
+  expect(p.reasonsTitle).toBe("ทำไมวิศวกรเลือก TKB Engineering");
+  // ต้องตรงกับแพ็กเกจจริง: schedule + ms อยู่ใน MAX/Ultra
+  expect(p.packages!.find((x) => x.name === "MAX")!.highlight).toMatch(/แผนงานก่อสร้าง.*Method Statement/);
+});
 test("โปรแกรมอื่นไม่มีข้อมูลส่วนใหม่", () => {
-  for (const s of ["pos", "hotel", "engineering"]) {
+  for (const s of ["pos", "hotel"]) {
     const p = getProduct(s)!;
     expect([p.highlights, p.featureGroups, p.reasons]).toEqual([undefined, undefined, undefined]);
   }

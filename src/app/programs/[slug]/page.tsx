@@ -11,6 +11,8 @@ import { LineSignupButton } from "@/components/LineSignupButton";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { FeatureList, ICONS } from "@/components/FeatureList";
 import { FeatureGroups } from "@/components/FeatureGroups";
+import { FlowStrip } from "@/components/FlowStrip";
+import { Spotlights } from "@/components/Spotlights";
 import { Screenshots } from "@/components/Screenshots";
 import { LeadForm } from "@/components/LeadForm";
 import { ShareToDesktop } from "@/components/ShareToDesktop";
@@ -162,8 +164,15 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <>
             <h2 className={h2}>ใช้กับงานไหนได้บ้าง</h2>
             <p className="mt-2 max-w-3xl text-slate-600">
-              เริ่มจากระบบลงเวลา แล้วเพิ่มเฉพาะโมดูลที่ต้องใช้ ทดลองใช้ได้ครบทุกโมดูล {product.trialDays} วัน
+              {product.featureGroupsIntro ??
+                `เริ่มจากระบบลงเวลา แล้วเพิ่มเฉพาะโมดูลที่ต้องใช้ ทดลองใช้ได้ครบทุกโมดูล ${product.trialDays} วัน`}
             </p>
+            {product.flow ? (
+              <div className="mt-5">
+                <p className="mb-3 text-sm font-semibold text-slate-700">ข้อมูลส่งต่อกันเอง ไม่ต้องคีย์ซ้ำ</p>
+                <FlowStrip steps={product.flow} accent={product.accent} />
+              </div>
+            ) : null}
             <div className="mt-6">
               <FeatureGroups groups={product.featureGroups} />
             </div>
@@ -178,6 +187,15 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
         )}
       </section>
 
+      {product.spotlights ? (
+        <section id="spotlights" className={`${section} border-t border-slate-200`}>
+          <h2 className={h2}>มีอะไรใหม่ใน {product.shortName}</h2>
+          <div className="mt-8">
+            <Spotlights items={product.spotlights} accent={product.accent} appName={product.shortName} />
+          </div>
+        </section>
+      ) : null}
+
       {product.screenshots.length > 0 ? (
         <section id="screenshots" className={`${section} border-t border-slate-200`}>
           <h2 className={h2}>หน้าตาโปรแกรม</h2>
@@ -190,7 +208,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
 
       {product.reasons ? (
         <section id="reasons-section" className={`${section} border-t border-slate-200`}>
-          <h2 className={h2}>ทำไมบริษัทเลือก {product.shortName}</h2>
+          <h2 className={h2}>{product.reasonsTitle ?? `ทำไมบริษัทเลือก ${product.shortName}`}</h2>
           <ul id="reasons" className="mt-6 grid gap-4 sm:grid-cols-3">
             {product.reasons.map((r) => {
               const Icon = ICONS[r.icon];
