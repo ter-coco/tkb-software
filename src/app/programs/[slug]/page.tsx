@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Download, BellRing, ExternalLink, Phone, Rocket } from "lucide-react";
+import { Download, BellRing, CheckCircle2, ExternalLink, Phone, Rocket } from "lucide-react";
 import { availableProducts, getProduct } from "@/config/products";
 import { getInstaller } from "@/config/installers";
 import { site } from "@/config/site";
 import { LineButton } from "@/components/LineButton";
 import { LineSignupButton } from "@/components/LineSignupButton";
 import { VideoEmbed } from "@/components/VideoEmbed";
-import { FeatureList } from "@/components/FeatureList";
+import { FeatureList, ICONS } from "@/components/FeatureList";
+import { FeatureGroups } from "@/components/FeatureGroups";
 import { Screenshots } from "@/components/Screenshots";
 import { LeadForm } from "@/components/LeadForm";
 import { ShareToDesktop } from "@/components/ShareToDesktop";
@@ -67,6 +68,19 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
             </h1>
             <p className="mt-2 text-sm font-semibold text-blue-700">by TKB Software</p>
             <p className="mt-5 max-w-2xl text-lg text-slate-600">{product.tagline}</p>
+            {product.highlights ? (
+              <ul id="highlights" className="mt-5 flex flex-wrap gap-2">
+                {product.highlights.map((h) => (
+                  <li
+                    key={h}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-700 shadow-sm"
+                  >
+                    <CheckCircle2 aria-hidden="true" className="size-4 shrink-0" style={{ color: product.accent }} />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             <div className="mt-8 flex flex-wrap items-center gap-4">
               {lineSignup ? <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} /> : null}
               {lineOnly ? (
@@ -144,10 +158,24 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
       ) : null}
 
       <section id="features" className={section}>
-        <h2 className={h2}>สิ่งที่ {product.shortName} ทำได้</h2>
-        <div className="mt-6">
-          <FeatureList features={product.features} />
-        </div>
+        {product.featureGroups ? (
+          <>
+            <h2 className={h2}>ใช้กับงานไหนได้บ้าง</h2>
+            <p className="mt-2 max-w-3xl text-slate-600">
+              เริ่มจากระบบลงเวลา แล้วเพิ่มเฉพาะโมดูลที่ต้องใช้ ทดลองใช้ได้ครบทุกโมดูล {product.trialDays} วัน
+            </p>
+            <div className="mt-6">
+              <FeatureGroups groups={product.featureGroups} />
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 className={h2}>สิ่งที่ {product.shortName} ทำได้</h2>
+            <div className="mt-6">
+              <FeatureList features={product.features} />
+            </div>
+          </>
+        )}
       </section>
 
       {product.screenshots.length > 0 ? (
@@ -157,6 +185,29 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <div className="mt-6">
             <Screenshots screenshots={product.screenshots} />
           </div>
+        </section>
+      ) : null}
+
+      {product.reasons ? (
+        <section id="reasons-section" className={`${section} border-t border-slate-200`}>
+          <h2 className={h2}>ทำไมบริษัทเลือก {product.shortName}</h2>
+          <ul id="reasons" className="mt-6 grid gap-4 sm:grid-cols-3">
+            {product.reasons.map((r) => {
+              const Icon = ICONS[r.icon];
+              return (
+                <li key={r.title} className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
+                  <span
+                    className="grid size-11 place-items-center rounded-xl text-white shadow-sm"
+                    style={{ backgroundColor: product.accent }}
+                  >
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <p className="mt-4 font-bold text-slate-900">{r.title}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">{r.detail}</p>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       ) : null}
 

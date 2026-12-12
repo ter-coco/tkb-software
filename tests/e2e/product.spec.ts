@@ -28,7 +28,11 @@ test("หน้า POS มีครบทุกส่วน", async ({ page }) =
 test("หน้า FaceScan: ระบบคลาวด์ สมัครทดลองใช้ ไม่มีขั้นตอน Windows", async ({ page }) => {
   await page.goto("/programs/facescan");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("ระบบสแกนหน้าลงเวลาพนักงานและระบบบริหารจัดการงานฝ่ายบุคคล");
-  await expect(page.locator("#features li")).toHaveCount(13);
+  await expect(page.locator("#features [data-feature-group]")).toHaveCount(4);
+  await expect(page.locator("#features [data-addon]")).toHaveCount(3);
+  await expect(page.locator("#features [data-addon]").first()).toContainText("โมดูลเสริม");
+  await expect(page.locator("#highlights li")).toHaveCount(4);
+  await expect(page.locator("#reasons li")).toHaveCount(3);
   await expect(page.locator("#screenshots")).toHaveCount(0); // ยังไม่มีภาพ → ซ่อน
   await expect(page.getByRole("link", { name: "สมัครทดลองใช้ทาง LINE" }).first()).toHaveAttribute(
     "href",
@@ -40,6 +44,13 @@ test("หน้า FaceScan: ระบบคลาวด์ สมัครท�
   await expect(page.locator("#install")).toContainText("เริ่มใช้งานใน 3 ขั้นตอน");
   await expect(page.locator("#install a[href='/install']")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText("Windows");
+});
+
+test("หน้า Hotel/Engineering ไม่มีส่วนจุดเด่นและเหตุผล", async ({ page }) => {
+  for (const slug of ["hotel", "engineering"]) {
+    await page.goto(`/programs/${slug}`);
+    await expect(page.locator("#highlights, #reasons, [data-feature-group]")).toHaveCount(0);
+  }
 });
 
 test("FaceScan: ส่งฟอร์มแล้วได้ปุ่มไปหน้าสมัคร", async ({ page }) => {
