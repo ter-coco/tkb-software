@@ -26,7 +26,7 @@ test("ระบบคลาวด์ (FaceScan): คืนลิงก์หน�
   const r = await handleLead({ ...body, product: "facescan" }, "", d);
   expect(r).toEqual({ status: 200, body: { ok: true, mode: "signup", signupUrl: "https://facescan.tkbcon.com/signup" } });
   expect(inserted[0]).toMatchObject({ product: "tkb-facescan", kind: "download" });
-  expect(sent[0]).toMatch(/^🔔 มีคนไปสมัครทดลองใช้\nโปรแกรม: TKB FaceScan\n/);
+  expect(sent[0]).toMatch(/^🔔 มีคนไปสมัครทดลองใช้\nโปรแกรม: TKB FaceScan and HR System\n/);
 });
 test("ยังไม่มีตัวติดตั้ง: kind=notify ไม่มีลิงก์", async () => {
   const { d, inserted } = deps({ installer: () => null });
