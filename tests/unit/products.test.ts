@@ -72,3 +72,19 @@ test("ทุกฟีเจอร์ของ TKB POS มีไอคอนแ�
   }
   expect(pos.features.find((f) => f.title.startsWith("อ่านบิลซื้อ"))).toMatchObject({ icon: "scan-text", tone: "teal" });
 });
+test("FaceScan: 4 กลุ่ม โมดูลเสริม 3 กลุ่ม เหตุผล 3 ข้อ ป้ายจุดเด่น 4 ป้าย", () => {
+  const p = getProduct("facescan")!;
+  expect(p.featureGroups!.map((g) => g.title)).toEqual(["ลงเวลา", "เงินเดือน & OT", "วันลาและผลงาน", "เอกสารพนักงานและแรงงานต่างด้าว"]);
+  expect(p.featureGroups!.map((g) => !!g.addon)).toEqual([false, true, true, true]);
+  expect(p.featureGroups!.every((g) => g.items.length >= 2)).toBe(true);
+  expect(p.reasons).toHaveLength(3);
+  expect(p.highlights).toEqual(["ทดลองฟรี 15 วัน", "ไม่ต้องติดตั้ง ไม่ต้องซื้อเครื่องสแกน", "รายงานไทย-พม่า", "ซ่อนค่าจ้างจากคนที่ไม่มีสิทธิ์"]);
+  const pay = p.featureGroups![1].items.map((i) => i.title + i.detail).join(" ");
+  for (const w of ["เงินเพิ่ม", "เงินหัก", "ประกันสังคม", "กองทุน", "สุทธิ"]) expect(pay).toContain(w);
+});
+test("โปรแกรมอื่นไม่มีข้อมูลส่วนใหม่", () => {
+  for (const s of ["pos", "hotel", "engineering"]) {
+    const p = getProduct(s)!;
+    expect([p.highlights, p.featureGroups, p.reasons]).toEqual([undefined, undefined, undefined]);
+  }
+});

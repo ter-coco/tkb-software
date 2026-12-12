@@ -1,22 +1,34 @@
 import Link from "next/link";
 import {
   BarChart3,
+  CalendarDays,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
+  FileSpreadsheet,
   FileText,
+  FolderOpen,
+  Languages,
+  Lock,
+  MapPin,
   QrCode,
   Receipt,
+  ScanFace,
   ScanText,
+  ShieldCheck,
   ShoppingCart,
+  Smartphone,
+  Sparkles,
   Tags,
   Truck,
   UserCog,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import type { FeatureIcon, FeatureTone, Product } from "@/config/products";
 
-const ICONS: Record<FeatureIcon, LucideIcon> = {
+export const ICONS: Record<FeatureIcon, LucideIcon> = {
   "shopping-cart": ShoppingCart,
   receipt: Receipt,
   "file-text": FileText,
@@ -28,10 +40,22 @@ const ICONS: Record<FeatureIcon, LucideIcon> = {
   "bar-chart-3": BarChart3,
   "qr-code": QrCode,
   "user-cog": UserCog,
+  "scan-face": ScanFace,
+  "map-pin": MapPin,
+  clock: Clock,
+  wallet: Wallet,
+  "calendar-days": CalendarDays,
+  "folder-open": FolderOpen,
+  sparkles: Sparkles,
+  "shield-check": ShieldCheck,
+  languages: Languages,
+  "file-spreadsheet": FileSpreadsheet,
+  smartphone: Smartphone,
+  lock: Lock,
 };
 
 // สีพื้นไอคอนเดียวกับกลุ่มเมนูในโปรแกรม (brand = ส้มของ TKB POS)
-const TONES: Record<FeatureTone, string> = {
+export const TONES: Record<FeatureTone, string> = {
   brand: "#dd3a0a",
   amber: "#f59e0b",
   teal: "#0d9488",
