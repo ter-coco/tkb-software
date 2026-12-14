@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getAdConsent, OPEN_COOKIE_SETTINGS_EVENT, setAdConsent, type AdConsent } from "@/lib/ad-consent";
 import { META_PIXEL_ID, revokePixel } from "@/lib/meta-pixel";
+import { GOOGLE_TAG_ID, revokeGoogleTag } from "@/lib/google-tag";
 
 const btn =
   "flex-1 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-blue-600 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:flex-none";
@@ -14,7 +15,7 @@ export function ConsentBanner() {
   const [current, setCurrent] = useState<AdConsent | null>(null);
 
   useEffect(() => {
-    if (!META_PIXEL_ID) return;
+    if (!META_PIXEL_ID && !GOOGLE_TAG_ID) return;
     const c = getAdConsent();
     setCurrent(c);
     if (c === null) setOpen(true);
@@ -34,7 +35,8 @@ export function ConsentBanner() {
     setOpen(false);
     if (choice === "denied" && before === "granted") {
       revokePixel();
-      location.reload(); // ให้สคริปต์ Meta หลุดออกจากหน้า
+      revokeGoogleTag();
+      location.reload(); // ให้สคริปต์ Meta/Google หลุดออกจากหน้า
     }
   }
 
@@ -45,7 +47,7 @@ export function ConsentBanner() {
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-6 sm:px-6">
         <p className="text-sm text-slate-700 sm:flex-1">
-          เราใช้คุกกี้ของ Meta (Facebook) เพื่อวัดผลโฆษณา เฉพาะเมื่อท่านกดยอมรับ ปฏิเสธได้โดยไม่กระทบการใช้งานเว็บ
+          เราใช้คุกกี้ของ Meta (Facebook) และ Google เพื่อวัดผลโฆษณา เฉพาะเมื่อท่านกดยอมรับ ปฏิเสธได้โดยไม่กระทบการใช้งานเว็บ
           {current ? (
             <span className="font-semibold text-slate-900"> (ตอนนี้: {current === "granted" ? "ยอมรับ" : "ปฏิเสธ"})</span>
           ) : null}{" "}
