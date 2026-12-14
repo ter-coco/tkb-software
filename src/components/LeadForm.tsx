@@ -12,7 +12,7 @@ import { ShareToDesktop } from "@/components/ShareToDesktop";
 import { getAdConsent } from "@/lib/ad-consent";
 import { getUtm } from "@/lib/utm-client";
 import { newEventId, trackPixel } from "@/lib/meta-pixel";
-import { trackGoogle } from "@/lib/google-tag";
+import { trackGoogle, trackGoogleConversion } from "@/lib/google-tag";
 
 type Props = {
   slug: string;
@@ -84,6 +84,7 @@ export function LeadForm({ slug, productName, trackName, trackCategory, trialDay
         if (data.mode === "download" || data.mode === "signup") {
           trackPixel("Lead", { content_name: trackName ?? productName, content_category: trackCategory ?? slug }, eventId);
           trackGoogle("generate_lead", { program: trackName ?? productName });
+          trackGoogleConversion("lead");
         }
         setDone(data);
       } else {

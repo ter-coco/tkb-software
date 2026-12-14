@@ -65,6 +65,9 @@ test("ยอมรับ: โหลด gtag.js ด้วย tag id + ส่ง g
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: /ดาวน์โหลดฟรี ทดลองใช้/ }).click();
   await expect.poll(() => events(page, "generate_lead")).toEqual([["event", "generate_lead", { program: "TKB POS" }]]);
+  await expect.poll(() => events(page, "conversion")).toEqual([
+    ["event", "conversion", { send_to: "AW-18633615192/La2SCLnIl8wdENjOmbVF", value: 1, currency: "THB" }],
+  ]);
 });
 
 test("ถอนความยินยอม: ลบคุกกี้ _gcl_ และโหลดหน้าใหม่โดยไม่มี gtag", async ({ page }) => {
@@ -79,4 +82,18 @@ test("ถอนความยินยอม: ลบคุกกี้ _gcl_ �
   await Promise.all([page.waitForEvent("load"), banner(page).getByRole("button", { name: "ปฏิเสธ" }).click()]);
   expect((await page.context().cookies()).map((c) => c.name)).not.toContain("_gcl_au");
   expect(await page.evaluate(() => "gtag" in window)).toBe(false);
+});
+
+test("ยอมรับ: กดสมัครทาง LINE นับ Conversion ใน Google Ads", async ({ page }) => {
+  await watchGoogle(page);
+  await page.goto("/");
+  await banner(page).getByRole("button", { name: "ยอมรับ" }).click();
+  await page.goto("/programs/pos");
+  // ไม่ให้ไปหน้า LINE จริงบนมือถือ
+  await page.route(/line\.me/, (r) => r.fulfill({ status: 204, body: "" }));
+  await page.getByRole("link", { name: /สมัครทดลองใช้ทาง LINE/ }).first().click();
+  await expect.poll(() => events(page, "line_signup_click")).toHaveLength(1);
+  expect(await events(page, "conversion")).toEqual([
+    ["event", "conversion", { send_to: "AW-18633615192/cAv1CLbIl8wdENjOmbVF", value: 1, currency: "THB" }],
+  ]);
 });

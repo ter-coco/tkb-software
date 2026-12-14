@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 import { LineButton } from "./LineButton";
 import { isMobileDevice } from "@/lib/device";
 import { trackPixel } from "@/lib/meta-pixel";
-import { trackGoogle } from "@/lib/google-tag";
+import { trackGoogle, trackGoogleConversion } from "@/lib/google-tag";
 import { useUtm } from "@/lib/utm-client";
 import { withCampaign } from "@/lib/utm";
 
@@ -49,6 +49,7 @@ export function LineSignupDialog({ url: baseUrl, qrSvg: baseQr, text: baseText, 
     const program = baseText.replace(/^สมัคร\s*/, "") || "ไม่ระบุโปรแกรม";
     trackPixel("Contact", { content_name: program, content_category: "line_signup" });
     trackGoogle("line_signup_click", { program });
+    trackGoogleConversion("lineSignup");
     if (isMobileDevice(navigator.userAgent, navigator.maxTouchPoints ?? 0)) return; // มือถือ: ไปแชต LINE ตามลิงก์
     e.preventDefault();
     setCopied(false);

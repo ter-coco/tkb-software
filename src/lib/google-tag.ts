@@ -35,6 +35,20 @@ export function loadGoogleTag(): boolean {
   return true;
 }
 
+/** การกระทำที่ถือเป็น Conversion ในบัญชี Google Ads (AW-18633615192) — สร้างเมื่อ 14 ธ.ค. 2569 */
+export const GOOGLE_ADS_CONVERSIONS = {
+  /** "กดสมัครทาง LINE (เว็บ)" — หมวดลงชื่อสมัครใช้ */
+  lineSignup: "AW-18633615192/cAv1CLbIl8wdENjOmbVF",
+  /** "ส่งฟอร์มดาวน์โหลด/สมัคร (เว็บ)" — หมวดส่งฟอร์ม */
+  lead: "AW-18633615192/La2SCLnIl8wdENjOmbVF",
+} as const;
+
+/** นับ Conversion ใน Google Ads (ไม่ยินยอม/ไม่มีแท็ก = ไม่ทำอะไร) */
+export function trackGoogleConversion(kind: keyof typeof GOOGLE_ADS_CONVERSIONS) {
+  if (!loadGoogleTag()) return;
+  window.gtag!("event", "conversion", { send_to: GOOGLE_ADS_CONVERSIONS[kind], value: 1.0, currency: "THB" });
+}
+
 /** ส่ง event ให้ Google (ไม่ยินยอม/ไม่มีแท็ก = ไม่ทำอะไร) */
 export function trackGoogle(name: string, params?: Record<string, unknown>) {
   if (!loadGoogleTag()) return;
