@@ -5,6 +5,8 @@ const port = Number(process.env.E2E_PORT ?? 3100);
 const baseURL = `http://localhost:${port}`;
 /** Pixel ID ปลอมสำหรับเทสต์ (ไม่มีอยู่จริงที่ Meta) · เทสต์ทุกตัวไม่ยิงไป facebook จริง (ดู meta-pixel.spec.ts) */
 export const TEST_PIXEL_ID = "1234567890";
+/** Google tag ปลอมสำหรับเทสต์ · เทสต์ดัก request ไป googletagmanager ทั้งหมด (ดู google-tag.spec.ts) */
+export const TEST_GOOGLE_TAG_ID = "GTM-TEST0000";
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -22,7 +24,7 @@ export default defineConfig({
         {
           origin: baseURL,
           localStorage: [
-            { name: "tkb-ad-consent", value: JSON.stringify({ choice: "denied", version: "2026-12-09", at: "2026-12-09T00:00:00Z" }) },
+            { name: "tkb-ad-consent", value: JSON.stringify({ choice: "denied", version: "2026-12-14", at: "2026-12-14T00:00:00Z" }) },
           ],
         },
       ],
@@ -44,6 +46,6 @@ export default defineConfig({
     // ไม่ใช้ server ที่รันค้างอยู่ เพื่อไม่ให้เผลอทดสอบกับแอปอื่นบนพอร์ตเดียวกัน
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { NEXT_PUBLIC_META_PIXEL_ID: TEST_PIXEL_ID },
+    env: { NEXT_PUBLIC_META_PIXEL_ID: TEST_PIXEL_ID, NEXT_PUBLIC_GOOGLE_TAG_ID: TEST_GOOGLE_TAG_ID },
   },
 });

@@ -4,6 +4,7 @@ import { site } from "@/config/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MetaPixel } from "@/components/MetaPixel";
+import { GoogleTag } from "@/components/GoogleTag";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { UtmCapture } from "@/components/UtmCapture";
 import "./globals.css";
@@ -47,6 +48,7 @@ export default function RootLayout({
         <SiteFooter />
         <ConsentBanner />
         <MetaPixel />
+        <GoogleTag />
         <UtmCapture />
       </body>
     </html>

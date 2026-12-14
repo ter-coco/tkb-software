@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-/** คำตอบแบนเนอร์คุกกี้ (Meta Pixel) เก็บในเบราว์เซอร์ของผู้ใช้เท่านั้น */
+/** คำตอบแบนเนอร์คุกกี้ (Meta Pixel และ Google tag) เก็บในเบราว์เซอร์ของผู้ใช้เท่านั้น */
 export const AD_CONSENT_KEY = "tkb-ad-consent";
 /** เปลี่ยนเมื่อแก้ขอบเขตการใช้คุกกี้ (ข้อ 13 ใน /privacy) — ทุกคนจะถูกถามใหม่ */
-export const AD_CONSENT_VERSION = "2026-12-09";
+export const AD_CONSENT_VERSION = "2026-12-14";
 export const AD_CONSENT_EVENT = "tkb:ad-consent";
 export const OPEN_COOKIE_SETTINGS_EVENT = "tkb:cookie-settings";
 
