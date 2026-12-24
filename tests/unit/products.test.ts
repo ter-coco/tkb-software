@@ -121,8 +121,8 @@ test("POS: ฟีเจอร์เด่นพร้อมภาพจริง
   expect(new Set(srcs).size).toBe(srcs.length);
 });
 test("โปรแกรมอื่นไม่มีข้อมูลส่วนใหม่", () => {
-  for (const s of ["pos", "hotel"]) {
-    const p = getProduct(s)!;
-    expect([p.highlights, p.featureGroups, p.reasons]).toEqual([undefined, undefined, undefined]);
-  }
+  const hotel = getProduct("hotel")!;
+  expect([hotel.highlights, hotel.featureGroups, hotel.reasons]).toEqual([undefined, undefined, undefined]);
+  const pos = getProduct("pos")!; // POS มีป้ายจุดเด่น แต่ยังไม่มีกลุ่มความสามารถ/เหตุผล
+  expect([pos.featureGroups, pos.reasons]).toEqual([undefined, undefined]);
 });

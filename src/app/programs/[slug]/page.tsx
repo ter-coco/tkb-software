@@ -19,6 +19,8 @@ import { ShareToDesktop } from "@/components/ShareToDesktop";
 import { PackageTable } from "@/components/PackageTable";
 import { TrackViewContent } from "@/components/TrackViewContent";
 import { PricingTable } from "@/components/PricingTable";
+import { HeroPrice } from "@/components/HeroPrice";
+import { StickyCta } from "@/components/StickyCta";
 
 export const dynamicParams = false;
 
@@ -55,6 +57,57 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
   const h2 = "text-2xl font-bold text-slate-900 sm:text-3xl";
   const section = "mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-6";
 
+  const signupFirst = Boolean(product.signupFirst);
+  const downloadSection = (
+    <section id="download" className="scroll-mt-20 border-y border-blue-100 bg-blue-50/60">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <h2 className={h2}>
+          {ready
+            ? cloud
+              ? `สมัครทดลองใช้ฟรี ${product.trialDays} วัน`
+              : `ดาวน์โหลดฟรี ทดลองใช้ ${product.trialDays} วัน`
+            : cloud
+              ? "ลงชื่อรับแจ้งเมื่อเปิดให้ทดลองใช้"
+              : "ลงชื่อรับแจ้งเมื่อพร้อมดาวน์โหลด"}
+        </h2>
+        <div className={signupFirst ? "lg:grid lg:grid-cols-2 lg:items-start lg:gap-8" : undefined}>
+          {lineSignup ? (
+            <div className="mt-6 max-w-xl rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
+              <p className="font-semibold text-slate-900">เร็วที่สุด: สมัครในแชต LINE</p>
+              <p className="mt-1 text-sm text-slate-600">
+                {lineOnly
+                  ? "ตอบคำถามสั้น ๆ ในแชต แล้วรับรหัสเข้าใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย"
+                  : "ตอบชื่อและเบอร์ในแชต แล้วรับลิงก์ทดลองใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย"}
+              </p>
+              <div className="mt-4">
+                <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} />
+              </div>
+            </div>
+          ) : null}
+          {lineOnly ? null : (
+            <div>
+              {lineSignup ? (
+                <p className="mt-8 max-w-xl font-semibold text-slate-900">หรือกรอกฟอร์มนี้ (ไม่ใช้ LINE)</p>
+              ) : null}
+              <div className={lineSignup ? "mt-3 max-w-xl" : "mt-6 max-w-xl"}>
+                <LeadForm
+                  slug={slug}
+                  productName={product.fullName}
+                  trackName={product.shortName}
+                  trackCategory={product.code}
+                  trialDays={product.trialDays}
+                  ready={ready}
+                  cloud={cloud}
+                  steps={product.startSteps}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+
   return (
     <>
       <TrackViewContent slug={product.slug} name={product.shortName} />
@@ -83,7 +136,8 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
                 ))}
               </ul>
             ) : null}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            {signupFirst && product.pricing ? <HeroPrice pricing={product.pricing} /> : null}
+            <div className={`${signupFirst ? "mt-6" : "mt-8"} flex flex-wrap items-center gap-4`}>
               {lineSignup ? <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} /> : null}
               {lineOnly ? (
                 product.appUrl ? (
@@ -149,6 +203,8 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           ) : null}
         </div>
       </section>
+
+      {signupFirst ? downloadSection : null}
 
       {product.youtubeId ? (
         <section id="video" className={section}>
@@ -242,51 +298,7 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
         </section>
       ) : null}
 
-      <section id="download" className="scroll-mt-20 border-y border-blue-100 bg-blue-50/60">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-          <h2 className={h2}>
-            {ready
-              ? cloud
-                ? `สมัครทดลองใช้ฟรี ${product.trialDays} วัน`
-                : `ดาวน์โหลดฟรี ทดลองใช้ ${product.trialDays} วัน`
-              : cloud
-                ? "ลงชื่อรับแจ้งเมื่อเปิดให้ทดลองใช้"
-                : "ลงชื่อรับแจ้งเมื่อพร้อมดาวน์โหลด"}
-          </h2>
-          {lineSignup ? (
-            <div className="mt-6 max-w-xl rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
-              <p className="font-semibold text-slate-900">เร็วที่สุด: สมัครในแชต LINE</p>
-              <p className="mt-1 text-sm text-slate-600">
-                {lineOnly
-                  ? "ตอบคำถามสั้น ๆ ในแชต แล้วรับรหัสเข้าใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย"
-                  : "ตอบชื่อและเบอร์ในแชต แล้วรับลิงก์ทดลองใช้ทันที มีคำถามก็ถามต่อในแชตเดียวกันได้เลย"}
-              </p>
-              <div className="mt-4">
-                <LineSignupButton text={lineSignup} formHref={lineOnly ? undefined : "#download"} />
-              </div>
-            </div>
-          ) : null}
-          {lineOnly ? null : (
-            <>
-              {lineSignup ? (
-                <p className="mt-8 max-w-xl font-semibold text-slate-900">หรือกรอกฟอร์มนี้ (ไม่ใช้ LINE)</p>
-              ) : null}
-              <div className={lineSignup ? "mt-3 max-w-xl" : "mt-6 max-w-xl"}>
-                <LeadForm
-                  slug={slug}
-                  productName={product.fullName}
-                  trackName={product.shortName}
-                  trackCategory={product.code}
-                  trialDays={product.trialDays}
-                  ready={ready}
-                  cloud={cloud}
-                  steps={product.startSteps}
-                />
-              </div>
-            </>
-          )}
-        </div>
-      </section>
+      {signupFirst ? null : downloadSection}
 
       {product.packages && product.packages.length > 0 ? (
         <section id="packages" className={section}>
@@ -358,6 +370,18 @@ export default async function ProgramPage({ params }: { params: Promise<Params> 
           <LineButton />
         </div>
       </section>
+
+      {signupFirst && lineSignup ? (
+        <StickyCta>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm leading-snug text-slate-600">
+              <strong className="block text-slate-900">ฟรี {product.trialDays} วัน</strong>
+              {product.pricing ? <HeroPrice pricing={product.pricing} compact /> : null}
+            </p>
+            <LineSignupButton text={lineSignup} formHref="#download" size="md" label="ทดลองฟรีทาง LINE" />
+          </div>
+        </StickyCta>
+      ) : null}
     </>
   );
 }

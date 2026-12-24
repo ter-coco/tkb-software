@@ -154,6 +154,8 @@ export type Product = {
   pageImage?: { src: string; alt: string; width: number; height: number };
   /** ป้ายสั้นใต้ข้อความแนะนำบนแบนเนอร์ */
   highlights?: string[];
+  /** หน้าสำหรับคนที่มาจากโฆษณา: แสดงราคาเริ่มต้นบนแบนเนอร์ ย้ายส่วนสมัครขึ้นมาต่อจากแบนเนอร์ และมีแถบสมัครติดล่างจอมือถือ */
+  signupFirst?: boolean;
   /** ใส่แล้วหน้าโปรแกรมแสดงเป็นกลุ่มแทน features */
   featureGroups?: FeatureGroup[];
   /** ส่วน "ทำไมบริษัทเลือก …" */
@@ -189,6 +191,8 @@ export const products: Product[] = [
     trialDays: 15,
     badge: TRIAL_BADGE_15,
     accent: "#2563eb",
+    signupFirst: true,
+    highlights: ["ทดลองฟรี 15 วัน", "ไม่ต้องใช้บัตรเครดิต", "สำหรับคอมพิวเตอร์ Windows 10/11"],
     heroImage: { src: "/screenshots/pos/pos-desk.png", alt: "หน้าจอ TKB POS: หน้าขาย ยิงบาร์โค้ด ยอดชำระ", width: 1366, height: 800 },
     features: [
       { title: "ยิงบาร์โค้ด ราคาปลีก-ส่งในบิลเดียว", icon: "shopping-cart", tone: "brand", detail: "ยิงบาร์โค้ดขายได้ทันที และกด F4 สลับราคาปลีก/ส่งรายบรรทัดในบิลเดียวกัน" },
