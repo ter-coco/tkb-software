@@ -163,3 +163,30 @@ test("หน้า POS: หัวข้อฟีเจอร์ใช้ไอ�
   await page.goto("/programs/facescan"); // ยังไม่กำหนดไอคอน → ใช้เครื่องหมายถูกเดิม
   await expect(page.locator("#features [data-feature-icon]")).toHaveCount(0);
 });
+
+test("หน้า POS: แบนเนอร์บอกฟรี 15 วัน ราคา และ Windows · ส่วนสมัครอยู่ก่อนฟีเจอร์", async ({ page }) => {
+  await page.goto("/programs/pos");
+  await expect(page.locator("#highlights li")).toHaveText(["ทดลองฟรี 15 วัน", "ไม่ต้องใช้บัตรเครดิต", "สำหรับคอมพิวเตอร์ Windows 10/11"]);
+  await expect(page.locator("#hero-price")).toContainText(/เริ่ม (2,990|3,900) บาท ต่อปี/);
+  const order = await page.locator("section[id]").evaluateAll((els) => els.map((e) => e.id));
+  expect(order.indexOf("download")).toBeLessThan(order.indexOf("features"));
+});
+
+test("หน้า POS: หมดโปรแล้วแบนเนอร์แสดงราคาปกติ", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-01T00:00:00+07:00"));
+  await page.goto("/programs/pos");
+  await expect(page.locator("#hero-price")).toContainText("เริ่ม 3,900 บาท ต่อปี");
+  await expect(page.locator("#hero-price")).not.toContainText("2,990");
+});
+
+test("หน้า POS มือถือ: แถบสมัครติดล่างจอ แสดงเมื่อเลื่อนพ้นปุ่มด้านบน", async ({ page, isMobile }) => {
+  await page.goto("/programs/pos");
+  const bar = page.locator("#sticky-cta");
+  await expect(bar).toBeHidden();
+  await page.locator("#spotlights").scrollIntoViewIfNeeded();
+  await page.locator("#screenshots").scrollIntoViewIfNeeded();
+  if (!isMobile) return expect(bar).toBeHidden(); // คอมพิวเตอร์ไม่มีแถบ
+  await expect(bar.getByRole("link", { name: "ทดลองฟรีทาง LINE" })).toBeVisible();
+  await page.locator("#download form").scrollIntoViewIfNeeded();
+  await expect(bar).toBeHidden(); // ถึงฟอร์มแล้ว ไม่บังฟอร์ม
+});
